@@ -161,7 +161,7 @@
 		<footer class="post-footer">
 			<section class="about-author" aria-label="About the Author">
 				<p>
-					<strong>{authorInfo.name}</strong> &mdash; {authorInfo.bio}
+					<strong>{authorInfo.name}</strong> {authorInfo.bio}
 				</p>
 			</section>
 		</footer>
