@@ -136,26 +136,28 @@
 				<span class="diamond"></span>
 				<span class="line"></span>
 			</div>
-			<p class="copyright">
-				&copy; {new Date().getFullYear()} City of Traitors &middot; Tap for two colorless.
-			</p>
-			<p class="footer-links">
-				<a
-					href={DISCORD_INVITE_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					on:click={openDiscordModal}
-				>Discord</a>
-				<span aria-hidden="true">&middot;</span>
-				<a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
-				<span aria-hidden="true">&middot;</span>
-				<a href="https://pittimps.com" target="_blank" rel="noopener noreferrer">Pitt Imps</a>
-				<span aria-hidden="true">&middot;</span>
-				<a href="https://www.undo.is/" target="_blank" rel="noopener noreferrer">undo.is</a>
-			</p>
+			<div class="footer-meta">
+				<span class="copyright">&copy; {new Date().getFullYear()} City of Traitors</span>
+				<span class="footer-sep" aria-hidden="true">&middot;</span>
+				<span class="footer-links">
+					<a
+						href={DISCORD_INVITE_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						on:click={openDiscordModal}
+					>Discord</a>
+					<span aria-hidden="true">&middot;</span>
+					<a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+					<span aria-hidden="true">&middot;</span>
+					<a href="https://pittimps.com" target="_blank" rel="noopener noreferrer">Pitt Imps</a>
+					<span aria-hidden="true">&middot;</span>
+					<a href="https://www.undo.is/" target="_blank" rel="noopener noreferrer">undo.is</a>
+				</span>
+			</div>
 			<p class="disclaimer">
-				Magic: The Gathering is a trademark of Wizards of the Coast. This site is not affiliated
-				with Wizards of the Coast.
+				City of Traitors is unofficial Fan Content permitted under the Fan Content Policy. Not
+				approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the
+				Coast. &copy;Wizards of the Coast LLC.
 			</p>
 		</div>
 	</footer>
@@ -309,7 +311,7 @@
 
 	.site-footer {
 		margin-top: auto;
-		padding: 2.5rem 1.5rem 3rem;
+		padding: 1.5rem 1.5rem 1.85rem;
 	}
 
 	.footer-content {
@@ -323,7 +325,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: 1rem;
-		margin-bottom: 1.5rem;
+		margin-bottom: 1rem;
 	}
 
 	.footer-ornament .line {
@@ -342,21 +344,28 @@
 		flex-shrink: 0;
 	}
 
+	.footer-meta {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.55rem;
+		font-family: var(--font-sans);
+		font-size: 0.82rem;
+		color: var(--color-text-muted);
+	}
+
 	.copyright {
 		margin: 0;
-		font-size: 0.875rem;
 		color: var(--color-text-muted);
 	}
 
 	.footer-links {
-		display: flex;
+		display: inline-flex;
 		justify-content: center;
 		align-items: center;
-		gap: 0.55rem;
-		margin: 0.4rem 0 0;
-		font-family: var(--font-sans);
-		font-size: 0.82rem;
-		color: var(--color-text-muted);
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 
 	.footer-links a {
@@ -483,9 +492,13 @@
 	}
 
 	.disclaimer {
-		font-size: 0.78rem;
-		margin: 0.45rem 0 0;
-		color: var(--color-secondary);
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		line-height: 1.45;
+		max-width: 64ch;
+		margin: 0.5rem auto 0;
+		color: var(--color-text-muted);
+		opacity: 0.72;
 	}
 
 	@media (max-width: 640px) {
