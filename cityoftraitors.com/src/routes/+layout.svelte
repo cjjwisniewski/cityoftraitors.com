@@ -150,14 +150,12 @@
 					<a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
 					<span aria-hidden="true">&middot;</span>
 					<a href="https://pittimps.com" target="_blank" rel="noopener noreferrer">Pitt Imps</a>
-					<span aria-hidden="true">&middot;</span>
-					<a href="https://www.undo.is/" target="_blank" rel="noopener noreferrer">undo.is</a>
 				</span>
 			</div>
 			<p class="disclaimer">
-				City of Traitors is unofficial Fan Content permitted under the Fan Content Policy. Not
-				approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the
-				Coast. &copy;Wizards of the Coast LLC.
+				Artwork: <em>City of Traitors</em> by Kev Walker. City of Traitors is unofficial Fan Content
+				permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the
+				materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC.
 			</p>
 		</div>
 	</footer>
