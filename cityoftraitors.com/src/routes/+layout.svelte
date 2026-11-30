@@ -113,28 +113,6 @@
 					About
 				</a>
 				<a
-					href="https://seeker.cityoftraitors.com/"
-					class="external-link"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<span>Seeker</span>
-					<svg
-						class="external-icon"
-						viewBox="0 0 16 16"
-						fill="none"
-						aria-hidden="true"
-					>
-						<path
-							d="M5.5 3.5H12.5V10.5M12.25 3.75L4 12"
-							stroke="currentColor"
-							stroke-width="1.4"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						/>
-					</svg>
-				</a>
-				<a
 					href={DISCORD_INVITE_URL}
 					class="external-link"
 					target="_blank"
@@ -319,18 +297,6 @@
 
 	.external-link {
 		color: var(--color-accent);
-	}
-
-	.external-icon {
-		width: 14px;
-		height: 14px;
-		opacity: 0.8;
-		transition: transform 0.2s ease;
-	}
-
-	.external-link:hover .external-icon {
-		transform: translate(1.5px, -1.5px);
-		opacity: 1;
 	}
 
 	main {

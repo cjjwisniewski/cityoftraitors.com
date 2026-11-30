@@ -78,23 +78,14 @@
 			colorless mana.
 		</p>
 
-		<div class="hero-actions">
-			{#if latestPost}
+		{#if latestPost}
+			<div class="hero-actions">
 				<a href={latestPost.path} class="btn btn-primary">
 					<span>Latest Chronicle</span>
 					<span aria-hidden="true">&rarr;</span>
 				</a>
-			{/if}
-			<a
-				href="https://seeker.cityoftraitors.com/"
-				class="btn btn-secondary"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<span>Seeker</span>
-				<span aria-hidden="true">&#8599;</span>
-			</a>
-		</div>
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -249,18 +240,6 @@
 		background: var(--color-accent-bright);
 		border-color: var(--color-accent-bright);
 		color: #110f0b;
-	}
-
-	.btn-secondary {
-		background: rgba(14, 14, 18, 0.82);
-		color: var(--color-primary);
-		border: 1px solid var(--color-border-strong);
-	}
-
-	.btn-secondary:hover {
-		background: var(--color-surface-hover);
-		border-color: var(--color-accent);
-		color: var(--color-accent-bright);
 	}
 
 	.chronicles {
