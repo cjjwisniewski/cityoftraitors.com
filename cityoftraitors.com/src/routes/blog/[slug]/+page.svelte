@@ -15,14 +15,6 @@
 	let lastFocusedImage = null;
 
 	$: authorInfo = data.author ? authors[data.author] : null;
-	$: authorInitials = authorInfo
-		? authorInfo.name
-				.split(' ')
-				.map((part) => part[0])
-				.join('')
-				.slice(0, 2)
-				.toUpperCase()
-		: '';
 
 	function updateScrollProgress() {
 		const doc = document.documentElement;
@@ -156,11 +148,7 @@
 			<p class="lead">{data.description}</p>
 		{/if}
 		{#if data.tags?.length}
-			<div class="post-tags">
-				{#each data.tags as tag}
-					<span class="post-tag">{tag}</span>
-				{/each}
-			</div>
+			<p class="post-tags">{data.tags.join(' · ')}</p>
 		{/if}
 	</header>
 
@@ -172,14 +160,9 @@
 	{#if authorInfo}
 		<footer class="post-footer">
 			<section class="about-author" aria-label="About the Author">
-				<div class="author-avatar" aria-hidden="true">{authorInitials}</div>
-				<div class="author-info">
-					<span class="author-label">About the Author</span>
-					<p>
-						<strong>{authorInfo.name}</strong>
-						{authorInfo.bio}
-					</p>
-				</div>
+				<p>
+					<strong>{authorInfo.name}</strong> &mdash; {authorInfo.bio}
+				</p>
 			</section>
 		</footer>
 	{/if}
@@ -233,21 +216,17 @@
 
 	.progress-bar {
 		height: 100%;
-		background: linear-gradient(90deg, var(--color-accent), var(--color-accent-bright));
-		box-shadow: 0 0 10px rgba(201, 166, 107, 0.55);
+		background: var(--color-accent);
 		transition: width 0.08s linear;
 	}
 
 	.blog-post {
 		max-width: 820px;
 		margin: 0 auto;
-		background: linear-gradient(180deg, var(--color-surface) 0%, #121216 100%);
+		background: var(--color-surface);
 		padding: 2.75rem 3.25rem 3.25rem;
 		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-lg);
-		box-shadow:
-			0 24px 60px -24px rgba(0, 0, 0, 0.75),
-			inset 0 1px 0 rgba(255, 255, 255, 0.04);
+		border-radius: var(--radius-md);
 	}
 
 	.breadcrumb {
@@ -293,24 +272,20 @@
 	.copy-link-btn {
 		margin-left: auto;
 		font-family: var(--font-mono);
-		font-size: 0.74rem;
-		letter-spacing: 0.03em;
+		font-size: 0.76rem;
+		letter-spacing: 0.02em;
 		color: var(--color-text-muted);
 		background: transparent;
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		padding: 0.2rem 0.65rem;
+		border: none;
+		padding: 0.15rem 0;
 		cursor: pointer;
-		transition:
-			color 0.2s ease,
-			border-color 0.2s ease,
-			background-color 0.2s ease;
+		transition: color 0.15s ease;
 	}
 
 	.copy-link-btn:hover {
 		color: var(--color-accent-bright);
-		border-color: var(--color-border-strong);
-		background: var(--color-accent-dim);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	h1 {
@@ -330,21 +305,11 @@
 	}
 
 	.post-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
-		margin-top: 1.15rem;
-	}
-
-	.post-tag {
+		margin: 1rem 0 0;
 		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-size: 0.75rem;
 		letter-spacing: 0.03em;
-		color: var(--color-accent);
-		background: var(--color-accent-dim);
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		padding: 0.18rem 0.6rem;
+		color: var(--color-secondary);
 	}
 
 	.content {
@@ -519,67 +484,35 @@
 	}
 
 	.post-footer {
-		margin-top: 3.5rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--color-border-subtle);
+		margin-top: 3rem;
+		padding-top: 1.75rem;
+		border-top: 1px solid var(--color-border);
 	}
 
-	.about-author {
-		display: flex;
-		align-items: flex-start;
-		gap: 1.25rem;
-		background: rgba(11, 11, 13, 0.55);
-		padding: 1.5rem;
-		border-radius: var(--radius-md);
-		border: 1px solid var(--color-border);
-	}
-
-	.author-avatar {
-		width: 48px;
-		height: 48px;
-		border-radius: 50%;
-		background: var(--color-accent-dim);
-		border: 1px solid var(--color-border-strong);
-		color: var(--color-accent-bright);
-		font-family: var(--font-display);
-		font-size: 1.2rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-	}
-
-	.author-label {
-		display: block;
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--color-accent);
-		margin-bottom: 0.35rem;
-	}
-
-	.author-info p {
+	.about-author p {
 		margin: 0;
-		font-size: 0.96rem;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 1rem;
 		color: var(--color-text-muted);
-		line-height: 1.6;
+		line-height: 1.65;
 	}
 
-	.author-info strong {
+	.about-author strong {
+		font-style: normal;
 		color: var(--color-primary);
 	}
 
 	.back-link {
-		margin-top: 2.5rem;
-		padding-top: 1.75rem;
+		margin-top: 2rem;
+		padding-top: 1.5rem;
 		border-top: 1px solid var(--color-border-subtle);
 		text-align: center;
 	}
 
 	.back-link a {
 		font-family: var(--font-mono);
-		font-size: 0.86rem;
+		font-size: 0.84rem;
 		letter-spacing: 0.03em;
 	}
 
@@ -590,11 +523,6 @@
 
 		.content {
 			font-size: 1.06rem;
-		}
-
-		.about-author {
-			flex-direction: column;
-			gap: 0.9rem;
 		}
 	}
 </style>

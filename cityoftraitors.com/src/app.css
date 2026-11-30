@@ -34,9 +34,9 @@
 	/* Layout & Radii */
 	--max-width: 1120px;
 	--prose-width: 72ch;
-	--radius-sm: 6px;
-	--radius-md: 12px;
-	--radius-lg: 18px;
+	--radius-sm: 2px;
+	--radius-md: 4px;
+	--radius-lg: 4px;
 }
 
 *,
@@ -53,9 +53,6 @@ html {
 
 body {
 	background-color: var(--color-bg);
-	background-image:
-		radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 166, 107, 0.09), transparent 70%),
-		radial-gradient(circle at 85% 20%, rgba(120, 95, 55, 0.05), transparent 45%);
 	color: var(--color-text);
 	font-family: var(--font-sans);
 	font-size: 16px;

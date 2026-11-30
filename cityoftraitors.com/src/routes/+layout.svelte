@@ -205,7 +205,6 @@
 			>
 				&times;
 			</button>
-			<span class="modal-eyebrow">Temporary Invite</span>
 			<h2 id="cot-discord-title">Join the City of Traitors Discord</h2>
 			<p class="modal-body">
 				This link is a <strong>temporary invite</strong> to the City of Traitors Discord server.
@@ -274,11 +273,6 @@
 		display: inline-flex;
 		color: var(--color-accent);
 		flex-shrink: 0;
-		transition: transform 0.25s ease;
-	}
-
-	.brand:hover .brand-crest {
-		transform: rotate(45deg) scale(1.04);
 	}
 
 	.brand-crest svg {
@@ -296,35 +290,31 @@
 	nav {
 		display: flex;
 		align-items: center;
-		gap: 0.35rem;
+		gap: 1.35rem;
 	}
 
 	nav a {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		padding: 0.45rem 0.85rem;
-		border-radius: 999px;
+		padding: 0.35rem 0;
 		font-family: var(--font-sans);
 		font-size: 0.9rem;
 		font-weight: 500;
 		color: var(--color-text-muted);
-		border: 1px solid transparent;
+		border-bottom: 1.5px solid transparent;
 		transition:
-			color 0.2s ease,
-			background-color 0.2s ease,
-			border-color 0.2s ease;
+			color 0.15s ease,
+			border-color 0.15s ease;
 	}
 
 	nav a:hover {
 		color: var(--color-primary);
-		background: rgba(255, 255, 255, 0.04);
 	}
 
 	nav a.active {
-		color: var(--color-accent-bright);
-		background: var(--color-accent-dim);
-		border-color: var(--color-border);
+		color: var(--color-primary);
+		border-bottom-color: var(--color-accent);
 	}
 
 	.external-link {
@@ -431,12 +421,10 @@
 		width: 100%;
 		max-width: 460px;
 		padding: 1.85rem;
-		border-radius: var(--radius-lg);
-		background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg-elevated) 100%);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
 		border: 1px solid var(--color-border-strong);
-		box-shadow:
-			inset 0 1px 0 rgba(255, 255, 255, 0.05),
-			0 24px 60px rgba(0, 0, 0, 0.75);
+		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
@@ -465,15 +453,6 @@
 		color: var(--color-primary);
 		background: rgba(255, 255, 255, 0.05);
 		border-color: var(--color-border);
-	}
-
-	.modal-eyebrow {
-		font-family: var(--font-mono);
-		font-size: 0.74rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--color-accent);
 	}
 
 	.modal-card h2 {
@@ -552,9 +531,13 @@
 			font-size: 1.35rem;
 		}
 
+		nav {
+			gap: 0.9rem;
+		}
+
 		nav a {
 			min-height: 44px;
-			padding: 0.5rem 0.65rem;
+			padding: 0.5rem 0;
 			font-size: 0.85rem;
 		}
 

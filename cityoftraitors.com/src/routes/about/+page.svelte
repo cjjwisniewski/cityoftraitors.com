@@ -25,7 +25,6 @@
 
 <div class="about-layout">
 	<article class="about-card">
-		<span class="eyebrow">Archival Note</span>
 		<h1>Welcome to the City of Traitors</h1>
 
 		<div class="prose">
@@ -72,23 +71,10 @@
 	}
 
 	.about-card {
-		background: linear-gradient(180deg, var(--color-surface) 0%, #121216 100%);
-		padding: 2.75rem 3rem;
+		background: var(--color-surface);
+		padding: 2.5rem 2.75rem;
 		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-lg);
-		box-shadow:
-			0 24px 60px -24px rgba(0, 0, 0, 0.75),
-			inset 0 1px 0 rgba(255, 255, 255, 0.04);
-	}
-
-	.eyebrow {
-		display: inline-block;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--color-accent);
-		margin-bottom: 0.75rem;
+		border-radius: var(--radius-md);
 	}
 
 	h1 {
@@ -115,7 +101,7 @@
 	}
 
 	.seeker-card {
-		background: linear-gradient(135deg, rgba(201, 166, 107, 0.08) 0%, var(--color-surface) 65%);
+		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-md);
 		padding: 2rem 2.5rem;

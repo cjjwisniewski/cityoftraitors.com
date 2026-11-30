@@ -11,6 +11,7 @@
 	$: allTags = Array.from(
 		new Set((data.posts ?? []).flatMap((post) => post.meta?.tags ?? []))
 	);
+	$: showTagFilter = (data.posts?.length ?? 0) > 1 && allTags.length > 0;
 	$: filteredPosts = selectedTag
 		? (data.posts ?? []).filter((post) =>
 				(post.meta?.tags ?? []).includes(/** @type {string} */ (selectedTag))
@@ -80,8 +81,8 @@
 		<div class="hero-actions">
 			{#if latestPost}
 				<a href={latestPost.path} class="btn btn-primary">
-					<span>Read Latest Chronicle</span>
-					<span class="arrow" aria-hidden="true">&rarr;</span>
+					<span>Latest Chronicle</span>
+					<span aria-hidden="true">&rarr;</span>
 				</a>
 			{/if}
 			<a
@@ -90,8 +91,8 @@
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				<span>Open Seeker</span>
-				<span class="arrow" aria-hidden="true">&#8599;</span>
+				<span>Seeker</span>
+				<span aria-hidden="true">&#8599;</span>
 			</a>
 		</div>
 	</div>
@@ -99,18 +100,15 @@
 
 <section class="chronicles" aria-labelledby="chronicles-heading">
 	<div class="section-header">
-		<div class="section-title-group">
-			<h2 id="chronicles-heading">Chronicles</h2>
-			<span class="count-pill">{filteredPosts.length} {filteredPosts.length === 1 ? 'entry' : 'entries'}</span>
-		</div>
+		<h2 id="chronicles-heading">Chronicles</h2>
 		<p class="section-caption">Premodern, Legacy &amp; questionable Sol-land decisions</p>
 	</div>
 
-	{#if allTags.length > 0}
+	{#if showTagFilter}
 		<div class="tag-filter-bar" role="group" aria-label="Filter chronicles by tag">
 			<button
 				type="button"
-				class="filter-pill"
+				class="filter-tab"
 				class:active={selectedTag === null}
 				on:click={() => (selectedTag = null)}
 			>
@@ -119,7 +117,7 @@
 			{#each allTags as tag}
 				<button
 					type="button"
-					class="filter-pill"
+					class="filter-tab"
 					class:active={selectedTag === tag}
 					on:click={() => (selectedTag = selectedTag === tag ? null : tag)}
 				>
@@ -131,7 +129,7 @@
 
 	<div class="posts">
 		{#each filteredPosts as post}
-			<article class="post-card">
+			<article class="post-entry">
 				<a href={post.path} class="post-link">
 					<div class="post-meta">
 						<time datetime={post.meta.date}>{formatPostDate(post.meta.date)}</time>
@@ -149,17 +147,8 @@
 					<p class="post-description">{post.meta.description}</p>
 
 					{#if post.meta.tags?.length}
-						<div class="post-tags">
-							{#each post.meta.tags as tag}
-								<span class="post-tag">{tag}</span>
-							{/each}
-						</div>
+						<p class="post-tags">{post.meta.tags.join(' · ')}</p>
 					{/if}
-
-					<span class="read-more">
-						<span>Read Chronicle</span>
-						<span class="read-more-arrow" aria-hidden="true">&rarr;</span>
-					</span>
 				</a>
 			</article>
 		{/each}
@@ -170,122 +159,108 @@
 	.hero {
 		position: relative;
 		overflow: hidden;
-		border-radius: var(--radius-lg);
+		border-radius: var(--radius-md);
 		border: 1px solid var(--color-border);
 		background-color: var(--color-bg-elevated);
-		min-height: 380px;
+		min-height: 390px;
 		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 3.5rem 2rem;
+		align-items: flex-end;
+		padding: 3rem 2.75rem 2.75rem;
 		margin-bottom: 3.5rem;
-		box-shadow:
-			0 24px 60px -20px rgba(0, 0, 0, 0.75),
-			inset 0 1px 0 rgba(255, 255, 255, 0.06);
 	}
 
 	.hero-backdrop {
 		position: absolute;
 		inset: 0;
 		background-image:
-			radial-gradient(circle at 50% 42%, rgba(11, 11, 13, 0.35) 0%, rgba(11, 11, 13, 0.88) 78%),
-			linear-gradient(180deg, rgba(11, 11, 13, 0.45) 0%, rgba(11, 11, 13, 0.92) 100%),
+			linear-gradient(
+				180deg,
+				rgba(11, 11, 13, 0.14) 0%,
+				rgba(11, 11, 13, 0.52) 48%,
+				rgba(11, 11, 13, 0.94) 100%
+			),
+			linear-gradient(90deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.25) 65%, transparent 100%),
 			url('/assets/city_of_traitors.webp');
 		background-size: cover;
-		background-position: center 38%;
-		transform: scale(1.03);
-		filter: saturate(0.92) contrast(1.06);
+		background-position: center 32%;
+		filter: saturate(0.95) contrast(1.05);
 	}
 
 	.hero-frame {
 		position: absolute;
-		inset: 12px;
-		border: 1px solid rgba(201, 166, 107, 0.16);
-		border-radius: calc(var(--radius-lg) - 6px);
+		inset: 10px;
+		border: 1px solid rgba(201, 166, 107, 0.2);
+		border-radius: var(--radius-sm);
 		pointer-events: none;
 	}
 
 	.hero-content {
 		position: relative;
 		z-index: 1;
-		text-align: center;
-		max-width: 660px;
+		text-align: left;
+		max-width: 580px;
 	}
 
 	h1 {
-		font-size: clamp(2.65rem, 6vw, 4.1rem);
-		margin-bottom: 0.9rem;
+		font-size: clamp(2.5rem, 5.5vw, 3.85rem);
+		margin-bottom: 0.7rem;
 		color: var(--color-primary);
-		text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+		text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
 	}
 
 	.hero-subtitle {
 		font-family: var(--font-serif);
-		font-size: clamp(1.1rem, 2.2vw, 1.32rem);
+		font-size: clamp(1.08rem, 2vw, 1.24rem);
 		line-height: 1.55;
-		color: #ded7ca;
-		margin: 0 auto 2rem;
-		max-width: 540px;
-		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+		color: #e0d9cc;
+		margin: 0 0 1.6rem;
+		max-width: 500px;
+		text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 	}
 
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.85rem;
+		gap: 0.75rem;
 	}
 
 	.btn {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.72rem 1.35rem;
+		gap: 0.45rem;
+		padding: 0.62rem 1.15rem;
 		border-radius: var(--radius-sm);
-		font-size: 0.92rem;
+		font-size: 0.88rem;
 		font-weight: 500;
 		transition:
-			transform 0.2s ease,
-			background-color 0.2s ease,
-			border-color 0.2s ease,
-			box-shadow 0.2s ease;
-	}
-
-	.btn:hover {
-		transform: translateY(-1px);
+			background-color 0.15s ease,
+			border-color 0.15s ease,
+			color 0.15s ease;
 	}
 
 	.btn-primary {
 		background: var(--color-accent);
 		color: #110f0b;
-		border: 1px solid var(--color-accent-bright);
-		box-shadow: 0 8px 24px -8px rgba(201, 166, 107, 0.55);
+		border: 1px solid var(--color-accent);
+		font-weight: 600;
 	}
 
 	.btn-primary:hover {
 		background: var(--color-accent-bright);
+		border-color: var(--color-accent-bright);
 		color: #110f0b;
 	}
 
 	.btn-secondary {
-		background: rgba(18, 18, 22, 0.78);
+		background: rgba(14, 14, 18, 0.82);
 		color: var(--color-primary);
 		border: 1px solid var(--color-border-strong);
-		backdrop-filter: blur(8px);
 	}
 
 	.btn-secondary:hover {
-		background: rgba(28, 28, 35, 0.92);
-		border-color: var(--color-accent-bright);
+		background: var(--color-surface-hover);
+		border-color: var(--color-accent);
 		color: var(--color-accent-bright);
-	}
-
-	.arrow {
-		transition: transform 0.2s ease;
-	}
-
-	.btn:hover .arrow {
-		transform: translateX(2px);
 	}
 
 	.chronicles {
@@ -298,101 +273,68 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.75rem 1.5rem;
+		gap: 0.5rem 1.5rem;
 		margin-bottom: 1.5rem;
-		padding-bottom: 0.9rem;
-		border-bottom: 1px solid var(--color-border-subtle);
-	}
-
-	.section-title-group {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
+		padding-bottom: 0.85rem;
+		border-bottom: 1px solid var(--color-border);
 	}
 
 	h2 {
-		font-size: 2rem;
+		font-size: 1.95rem;
 		margin: 0;
-	}
-
-	.count-pill {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--color-accent);
-		background: var(--color-accent-dim);
-		border: 1px solid var(--color-border);
-		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
 	}
 
 	.section-caption {
 		margin: 0;
-		font-size: 0.9rem;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 0.98rem;
 		color: var(--color-text-muted);
 	}
 
 	.tag-filter-bar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-bottom: 1.5rem;
+		gap: 0.25rem 1rem;
+		margin-bottom: 1.25rem;
 	}
 
-	.filter-pill {
+	.filter-tab {
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
 		letter-spacing: 0.03em;
 		color: var(--color-text-muted);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border-subtle);
-		border-radius: 999px;
-		padding: 0.35rem 0.85rem;
+		background: transparent;
+		border: none;
+		border-bottom: 1.5px solid transparent;
+		padding: 0.35rem 0;
 		cursor: pointer;
 		transition:
-			color 0.2s ease,
-			background-color 0.2s ease,
-			border-color 0.2s ease;
+			color 0.15s ease,
+			border-color 0.15s ease;
 	}
 
-	.filter-pill:hover {
+	.filter-tab:hover {
+		color: var(--color-primary);
+	}
+
+	.filter-tab.active {
 		color: var(--color-accent-bright);
-		border-color: var(--color-border-strong);
-		background: var(--color-surface-hover);
-	}
-
-	.filter-pill.active {
-		color: var(--color-accent-bright);
-		background: var(--color-accent-dim);
-		border-color: var(--color-accent);
-	}
-
-	.filter-pill:focus-visible {
-		outline: 2px solid var(--color-accent);
-		outline-offset: 2px;
+		border-bottom-color: var(--color-accent);
 	}
 
 	.posts {
-		display: grid;
-		gap: 1.25rem;
+		display: flex;
+		flex-direction: column;
 	}
 
-	.post-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-md);
-		transition:
-			border-color 0.2s ease,
-			background-color 0.2s ease;
-	}
-
-	.post-card:hover {
-		border-color: var(--color-border-strong);
-		background: var(--color-surface-hover);
+	.post-entry {
+		border-bottom: 1px solid var(--color-border-subtle);
 	}
 
 	.post-link {
 		display: block;
-		padding: 1.85rem 2rem;
+		padding: 1.75rem 0;
 		color: inherit;
 	}
 
@@ -408,7 +350,7 @@
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
 		color: var(--color-accent);
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.65rem;
 		letter-spacing: 0.02em;
 	}
 
@@ -422,78 +364,51 @@
 
 	h3 {
 		font-size: clamp(1.55rem, 3vw, 2rem);
-		margin-bottom: 0.65rem;
+		margin-bottom: 0.6rem;
 		color: var(--color-primary);
-		transition: color 0.2s ease;
+		transition: color 0.15s ease;
 	}
 
-	.post-card:hover h3 {
+	.post-link:hover h3 {
 		color: var(--color-accent-bright);
 	}
 
 	.post-description {
-		margin: 0 0 1.25rem;
+		margin: 0 0 0.85rem;
 		color: var(--color-text-muted);
-		font-size: 1rem;
-		line-height: 1.6;
+		font-family: var(--font-serif);
+		font-size: 1.08rem;
+		line-height: 1.62;
+		max-width: 66ch;
 	}
 
 	.post-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-bottom: 1.15rem;
-	}
-
-	.post-tag {
+		margin: 0;
 		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-size: 0.74rem;
 		letter-spacing: 0.03em;
-		color: var(--color-accent);
-		background: var(--color-accent-dim);
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		padding: 0.16rem 0.55rem;
-	}
-
-	.read-more {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		font-size: 0.85rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--color-accent);
-	}
-
-	.read-more-arrow {
-		transition: transform 0.2s ease;
-	}
-
-	.post-card:hover .read-more-arrow {
-		transform: translateX(4px);
+		color: var(--color-secondary);
 	}
 
 	@media (max-width: 640px) {
 		.hero {
-			min-height: 320px;
-			padding: 2.5rem 1.25rem;
+			min-height: 330px;
+			padding: 2rem 1.35rem 1.75rem;
 			margin-bottom: 2.5rem;
 		}
 
 		.hero-frame {
-			inset: 8px;
+			inset: 7px;
 		}
 
-		.filter-pill {
+		.filter-tab {
 			min-height: 44px;
 			display: inline-flex;
 			align-items: center;
 		}
 
 		.post-link {
-			padding: 1.4rem 1.35rem;
+			padding: 1.4rem 0;
 		}
 	}
 </style>

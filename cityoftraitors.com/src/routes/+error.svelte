@@ -25,21 +25,18 @@
 		margin: 3rem auto;
 		padding: 3rem 2rem;
 		text-align: center;
-		background: linear-gradient(180deg, var(--color-surface) 0%, #121216 100%);
+		background: var(--color-surface);
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
+		border-radius: var(--radius-md);
 	}
 
 	.status-code {
 		display: inline-block;
 		font-family: var(--font-mono);
-		font-size: 0.85rem;
+		font-size: 0.82rem;
+		letter-spacing: 0.06em;
 		color: var(--color-accent);
-		background: var(--color-accent-dim);
-		border: 1px solid var(--color-border);
-		padding: 0.25rem 0.7rem;
-		border-radius: 999px;
-		margin-bottom: 1rem;
+		margin-bottom: 0.85rem;
 	}
 
 	h1 {

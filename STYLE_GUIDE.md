@@ -34,8 +34,8 @@ Defined in `cityoftraitors.com/src/app.css`:
 | `--color-border-strong` | `rgba(201, 166, 107, 0.42)` | Card hover borders and active outlines |
 | `--color-border-subtle` | `rgba(255, 255, 255, 0.07)` | Resting card borders and section rules |
 
-### Ambient Lighting & Pattern
-The `body` background layers two soft radial gradients over `#0b0b0d` (warm gold glow at `50% -10%` and subtle amber at `85% 20%`), paired with a `64px x 64px` *Exodus* nested-diamond lattice in `body::before` (`z-index: 0`, with `.app-container` at `z-index: 1`) masked with a radial vignette.
+### Background Pattern
+The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exodus* nested-diamond lattice in `body::before` (`z-index: 0`, with `.app-container` at `z-index: 1`) masked with a radial vignette.
 
 ---
 
@@ -60,25 +60,24 @@ The `body` background layers two soft radial gradients over `#0b0b0d` (warm gold
 - **Max Container Width**: `--max-width: 1120px` (header, main, footer).
 - **Editorial Column Width**: `820px` (Chronicles feed, blog post card, About layout).
 - **Border Radii**:
-  - `--radius-sm`: `6px` (buttons, inline code)
-  - `--radius-md`: `12px` (post cards, author box, Seeker callout, images)
-  - `--radius-lg`: `18px` (hero showcase, main article container, error card)
-- **Card Elevation**: Flat `--color-surface` fill with `1px` subtle border. Hovering shifts to `--color-surface-hover` and brightens the border to `--color-border-strong`.
+  - `--radius-sm`: `2px` (buttons, inner hero frame)
+  - `--radius-md` / `--radius-lg`: `4px` (hero showcase, article container, about/seeker panels, modals, images)
+- **Card Elevation**: Flat `--color-surface` fill with crisp `1px` borders — avoid rounded `999px` pill chrome, diagonal gradient washes, or ambient glow shadows.
 
 ---
 
 ## 5. Components & Motifs
 
 - **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#16161b` fill, `#c9a66b` outer/inner strokes, and a `#f2ece1` ivory center point). This diamond geometry is echoed in the footer divider ornament and the Seeker card header (`.seeker-mark`).
-- **Sticky Header**: Frosted obsidian (`rgba(11, 11, 13, 0.78)` + `backdrop-filter: blur(16px)`), `1px` gold hairline bottom border, and pill-shaped nav items with active state highlighting.
-- **Hero Showcase**: Uses `/assets/city_of_traitors.png` behind a multi-stop radial/linear vignette, framed by a clean inset hairline border (`.hero-frame`).
+- **Sticky Header**: Frosted obsidian (`rgba(11, 11, 13, 0.78)` + `backdrop-filter: blur(16px)`), `1px` gold hairline bottom border, and flat underlined active nav links.
+- **Hero Showcase**: Uses `/assets/city_of_traitors.webp` behind a bottom-up editorial vignette, framed by a clean inset hairline border (`.hero-frame`), with bottom-left typography so the artwork breathes.
 - **Buttons**:
-  - `.btn-primary`: Solid `--color-accent` background with `#110f0b` dark ink text.
-  - `.btn-secondary`: Translucent dark surface (`rgba(18, 18, 22, 0.78)`) with `--color-border-strong` outline.
+  - `.btn-primary`: Solid `--color-accent` background with `#110f0b` dark ink text (no drop-shadow glow).
+  - `.btn-secondary`: Dark surface (`rgba(14, 14, 18, 0.82)`) with `--color-border-strong` outline.
 - **Chronicle Reading View**:
-  - Fixed `2px` burnished-gold reading progress bar at the top of the viewport.
-  - `← Back to Chronicles` monospace breadcrumb.
-  - Author footer card with a circular initials monogram (`.author-avatar`).
+  - Fixed `2px` flat burnished-gold reading progress hairline at the top of the viewport.
+  - `← Back to Chronicles` monospace breadcrumb and inline `·`-separated monospace tags.
+  - Clean italic editorial author colophon separated by a `1px` hairline (no circular initials avatar).
 
 ---
 
