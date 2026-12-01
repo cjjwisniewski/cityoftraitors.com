@@ -1,14 +1,14 @@
 <script>
-	import { tick } from 'svelte';
+	import { setContext, tick } from 'svelte';
 	import { page } from '$app/stores';
 	import favicon from '$lib/assets/favicon.svg';
+	import { DISCORD_INVITE_URL, SEEKER_URL } from '$lib/constants.js';
 	import '@fontsource-variable/inter';
 	import '@fontsource-variable/jetbrains-mono';
 	import '@fontsource-variable/newsreader/opsz.css';
 	import '@fontsource-variable/newsreader/opsz-italic.css';
 	import '../app.css';
 
-	const DISCORD_INVITE_URL = 'https://discord.gg/a5Kyrfekxd';
 	let showDiscordModal = false;
 	/** @type {HTMLDivElement | null} */
 	let discordModalEl = null;
@@ -38,6 +38,8 @@
 		lastFocusedEl?.focus();
 		lastFocusedEl = null;
 	}
+
+	setContext('openDiscordModal', openDiscordModal);
 
 	/** @param {KeyboardEvent} event */
 	function handleWindowKeydown(event) {
@@ -140,6 +142,10 @@
 				<span class="copyright">&copy; {new Date().getFullYear()} City of Traitors</span>
 				<span class="footer-sep" aria-hidden="true">&middot;</span>
 				<span class="footer-links">
+					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a>
+					<span aria-hidden="true">&middot;</span>
+					<a href="/#tools" title="Lattice — currently under development">Lattice</a>
+					<span aria-hidden="true">&middot;</span>
 					<a
 						href={DISCORD_INVITE_URL}
 						target="_blank"

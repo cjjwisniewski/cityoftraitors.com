@@ -1,4 +1,5 @@
 <script>
+	import CommunityTools from '$lib/components/CommunityTools.svelte';
 	import { formatPostDate } from '$lib/utils/format.js';
 
 	/** @type {{ posts: Array<{ path: string; readingTime?: number; meta: { title: string; date: string; description?: string; author?: string; tags?: string[] } }> }} */
@@ -145,6 +146,10 @@
 		{/each}
 	</div>
 </section>
+
+<div class="tools-section">
+	<CommunityTools />
+</div>
 
 <style>
 	.hero {
@@ -369,6 +374,11 @@
 		color: var(--color-secondary);
 	}
 
+	.tools-section {
+		max-width: 820px;
+		margin: 4rem auto 0;
+	}
+
 	@media (max-width: 640px) {
 		.hero {
 			min-height: 330px;
@@ -388,6 +398,10 @@
 
 		.post-link {
 			padding: 1.4rem 0;
+		}
+
+		.tools-section {
+			margin-top: 3rem;
 		}
 	}
 </style>

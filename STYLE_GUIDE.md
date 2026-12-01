@@ -68,7 +68,7 @@ The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exod
 
 ## 5. Components & Motifs
 
-- **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#16161b` fill, `#c9a66b` outer/inner strokes, and a `#f2ece1` ivory center point). This diamond geometry is echoed in the footer divider ornament and the Seeker card header (`.seeker-mark`).
+- **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#16161b` fill, `#c9a66b` outer/inner strokes, and a `#f2ece1` ivory center point). This diamond geometry is echoed in the footer divider ornament, while `CommunityTools.svelte` renders monochrome Seeker and Lattice emblems (`.tool-mark`).
 - **Sticky Header**: Frosted obsidian (`rgba(11, 11, 13, 0.78)` + `backdrop-filter: blur(16px)`), `1px` gold hairline bottom border, and flat underlined active nav links.
 - **Hero Showcase**: Uses `/assets/city_of_traitors.webp` behind a bottom-up editorial vignette, framed by a clean inset hairline border (`.hero-frame`), with bottom-left typography so the artwork breathes.
 - **Buttons**:
