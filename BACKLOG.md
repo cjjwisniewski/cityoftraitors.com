@@ -2,6 +2,12 @@
 
 ## Open
 
+### Plan Native Login, Article Posting & Community Features
+- **Goal:** Scope and design what interactive functionality should live natively on `cityoftraitors.com` (vs. staying on Seeker, Lattice, or Discord):
+  - **Discord OAuth Login:** Integrate the shared `City of Traitors` Discord OAuth app (`1577149423186739350`) so community members can sign in on `cityoftraitors.com` (and understand what backend/APIM/static-vs-dynamic hosting changes are needed alongside the current `$web` static build).
+  - **Native Article / Chronicle Posting:** Evaluate adding an in-site editor/drafting/publishing workflow (with image uploads, preview, and role-gated author permissions) vs. continuing with Git-based Markdown posts under `src/lib/posts/`.
+  - **Native Community Features:** Decide what else belongs directly on `cityoftraitors.com` (e.g., author profiles, member directory/portal linking to Seeker & Lattice, tournament report submission, decklist embeds, or comments/reactions).
+
 ### Enable Live Lattice Links Once Milestone 5 Is Deployed
 - **Goal:** Once `lattice.cityoftraitors.com` is provisioned and live, update `CommunityTools.svelte`, `src/routes/+layout.svelte`, and `src/routes/about/+page.svelte` to remove Lattice's `"In Development"` tag, link the `Lattice` title and add `lattice.cityoftraitors.com` / `Demo` links in `CommunityTools.svelte`, and point the footer `Lattice` link directly to `LATTICE_URL` instead of `/#tools`.
 
