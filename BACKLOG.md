@@ -7,13 +7,13 @@
 - **Formatting Reminder:** Include `title`, `date` (`YYYY-MM-DD`), `description`, `author`, and `tags` in frontmatter, and host any post photography locally under `cityoftraitors.com/static/assets/posts/<slug>/`.
 
 ### Discord Apps, Branding & Community Posts
-- **Icons to Create & Upload (512×512 PNG, Esper Etherium shared design language):**
-  - **City of Traitors (`1577149423186739350`):** New community emblem icon for the shared OAuth portal (consistent with `cityoftraitors.com`, Seeker, and Lattice).
-  - **Seeker (`1352378366946447441`):** Updated Esper Etherium bot icon aligned with `seeker.cityoftraitors.com/static/icon-512.png` / `logo.svg`.
+- **Icons (1024×1024 Circular-Crop-Safe Vector PNGs):**
+  - **City of Traitors (`1577149423186739350`):** Final vector PNG ready at `cityoftraitors.com/static/assets/discord-icon.png` for manual upload in the Discord Developer Portal.
+  - **Seeker (`1352378366946447441`):** *(Applied via Discord Bot API on 2026-12-01; archive copy saved at `seeker.cityoftraitors.com/static/discord-icon.png`.)*
 - **Ready-to-Paste Discord App Descriptions (≤ 400 chars):**
   - **City of Traitors (`1577149423186739350`):**
     > `Official sign-in portal for the City of Traitors Eternal Magic: The Gathering community — providing single sign-on across Seeker, Lattice, and cityoftraitors.com.`
-  - **Seeker (`1352378366946447441`):**
+  - **Seeker (`1352378366946447441`):** *(Applied via Discord Bot API on 2026-12-01.)*
     > `Automated Magic: The Gathering stock tracker and alert bot for City of Traitors. Monitors global marketplaces 24/7 and delivers instant restock DMs, daily digests, and /seeker slash commands.`
 - **Discord Portal Checklist:**
   - **`City of Traitors` (`1577149423186739350`):** Do **NOT** invite to the Discord server (OAuth-only app; `GET /users/@me/guilds/{id}/member` uses the user's OAuth token). Confirm *OAuth2 → Redirects* includes `https://seeker.azure-api.net/auth/callback` and **`https://lattice.azure-api.net/auth/callback`** (plus `http://localhost:7071/api/callback` if needed for local dev).
