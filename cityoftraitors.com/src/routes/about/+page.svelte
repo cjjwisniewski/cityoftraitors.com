@@ -49,18 +49,16 @@
 			</p>
 			<p>
 				Some of you reading this will be here for that stuff, and the others will be here for the
-				community tools &mdash;
-				<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a>, a card-stock
-				tracker and Discord alert bot for tracking down hard-to-find printings, and
-				<strong>Lattice</strong>, a Premodern and Legacy matchup telemetry and deck-tuning tool
-				currently under development. Full access runs through the
+				tools I've built for the community &mdash;
+				<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a> and
+				<strong>Lattice</strong>. Both sign in through the
 				<a
 					href={DISCORD_INVITE_URL}
 					target="_blank"
 					rel="noopener noreferrer"
 					on:click={handleDiscordClick}
-				>City of Traitors Discord</a>, and Seeker also has an open
-				<a href={SEEKER_DEMO_URL} target="_blank" rel="noopener noreferrer">interactive demo</a>
+				>City of Traitors Discord</a>, and Seeker also has a
+				<a href={SEEKER_DEMO_URL} target="_blank" rel="noopener noreferrer">demo</a>
 				if you want to poke around first.
 			</p>
 		</div>

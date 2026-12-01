@@ -15,131 +15,51 @@
 
 <section class="community-tools" {id} aria-labelledby="{id}-heading">
 	<div class="section-header">
-		<h2 id="{id}-heading">Community Tools</h2>
-		<p class="section-caption">Built for the City of Traitors Discord</p>
+		<h2 id="{id}-heading">Tools</h2>
+		<p class="section-caption">For the City of Traitors Discord</p>
 	</div>
 
-	<div class="tools-grid">
-		<article class="tool-card">
+	<div class="tools-list">
+		<article class="tool-entry">
 			<div class="tool-header">
-				<div class="tool-identity">
-					<span class="tool-mark" aria-hidden="true">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							viewBox="0 0 100 100"
-							fill="none"
-							shape-rendering="geometricPrecision"
-						>
-							<path
-								d="M 58 89.2 A 42 42 0 1 0 42 89.2"
-								stroke="currentColor"
-								stroke-width="3.6"
-								stroke-linecap="butt"
-							/>
-							<circle cx="50" cy="48" r="26.5" stroke="currentColor" stroke-width="4.8" />
-							<line x1="50" y1="74.5" x2="50" y2="92.5" stroke="currentColor" stroke-width="6.4" />
-							<path
-								fill="currentColor"
-								fill-rule="evenodd"
-								d="M 50 26.5 Q 55.5 42.5 71.5 48 Q 55.5 53.5 50 69.5 Q 44.5 53.5 28.5 48 Q 44.5 42.5 50 26.5 Z M 50 38.5 Q 53.2 44.8 59.5 48 Q 53.2 51.2 50 57.5 Q 46.8 51.2 40.5 48 Q 46.8 44.8 50 38.5 Z"
-							/>
-						</svg>
-					</span>
-					<h3>Seeker</h3>
+				<h3>
+					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a>
+				</h3>
+				<div class="tool-links">
+					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">
+						seeker.cityoftraitors.com &#8599;
+					</a>
+					<span class="dot" aria-hidden="true">&middot;</span>
+					<a href={SEEKER_DEMO_URL} target="_blank" rel="noopener noreferrer">Demo</a>
 				</div>
-				<span class="tool-status status-live">Live</span>
 			</div>
-
-			<p class="tool-role">Card Stock Tracker &amp; Restock Alerts</p>
 			<p class="tool-description">
-				Monitors domestic and international marketplaces by exact printing, finish, and language,
-				delivering instant Discord DM restock alerts and price-floor context.
+				A card tracker for hunting down specific printings, foils, and foreign singles across US,
+				European, and Asian shops, with Discord DMs when something comes into stock.
 			</p>
-
-			<div class="tool-actions">
-				<a
-					href={SEEKER_URL}
-					class="tool-btn tool-btn-primary"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<span>Launch Seeker</span>
-					<span aria-hidden="true">&#8599;</span>
-				</a>
-				<a
-					href={SEEKER_DEMO_URL}
-					class="tool-btn tool-btn-secondary"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<span>Interactive Demo</span>
-				</a>
-			</div>
 		</article>
 
-		<article class="tool-card">
+		<article class="tool-entry">
 			<div class="tool-header">
-				<div class="tool-identity">
-					<span class="tool-mark" aria-hidden="true">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							viewBox="0 0 100 100"
-							fill="none"
-							shape-rendering="geometricPrecision"
-						>
-							<polygon
-								points="50,9 91,50 50,91 9,50"
-								stroke="currentColor"
-								stroke-width="4.8"
-								stroke-linejoin="miter"
-							/>
-							<line x1="29.5" y1="29.5" x2="41.5" y2="41.5" stroke="currentColor" stroke-width="3.8" />
-							<line x1="58.5" y1="58.5" x2="70.5" y2="70.5" stroke="currentColor" stroke-width="3.8" />
-							<line x1="70.5" y1="29.5" x2="58.5" y2="41.5" stroke="currentColor" stroke-width="3.8" />
-							<line x1="41.5" y1="58.5" x2="29.5" y2="70.5" stroke="currentColor" stroke-width="3.8" />
-							<path
-								fill="currentColor"
-								fill-rule="evenodd"
-								d="M 50 33 L 67 50 L 50 67 L 33 50 Z M 50 42 L 58 50 L 50 58 L 42 50 Z"
-							/>
-						</svg>
-					</span>
-					<h3>Lattice</h3>
-				</div>
-				<span class="tool-status status-dev">In Development</span>
+				<h3>Lattice</h3>
+				<span class="tool-status">In Development</span>
 			</div>
-
-			<p class="tool-role">Matchup Telemetry &amp; Deck Tuning</p>
 			<p class="tool-description">
-				Competitive Premodern and Legacy match tracker pairing testing logs with metagame shares,
-				field-weighted performance, and card-level deltas. Currently under development and
-				available soon.
+				A match and testing tracker for Premodern and Legacy to weigh your results against the field
+				and see which flex slots and sideboard cards are actually pulling their weight.
 			</p>
-
-			<div class="tool-actions">
-				<a
-					href={DISCORD_INVITE_URL}
-					class="tool-btn tool-btn-secondary"
-					target="_blank"
-					rel="noopener noreferrer"
-					on:click={handleDiscordClick}
-				>
-					<span>Follow Updates in Discord</span>
-				</a>
-			</div>
 		</article>
 	</div>
 
-	<p class="tools-access-note">
-		Full access to City of Traitors tools signs in through the
+	<p class="tools-note">
+		Both tools sign in through the
 		<a
 			href={DISCORD_INVITE_URL}
 			target="_blank"
 			rel="noopener noreferrer"
 			on:click={handleDiscordClick}
 		>City of Traitors Discord</a>
-		&mdash; Seeker includes a public demo with no login required, and Lattice will open to members
-		once development wraps up.
+		(Seeker also has a public demo if you just want to look around).
 	</p>
 </section>
 
@@ -154,7 +74,7 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.5rem 1.5rem;
-		margin-bottom: 1.5rem;
+		margin-bottom: 0.25rem;
 		padding-bottom: 0.85rem;
 		border-bottom: 1px solid var(--color-border);
 	}
@@ -172,184 +92,114 @@
 		color: var(--color-text-muted);
 	}
 
-	.tools-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
-
-	.tool-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-md);
-		padding: 1.65rem 1.75rem;
+	.tools-list {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
-		transition: border-color 0.15s ease;
 	}
 
-	.tool-card:hover {
-		border-color: var(--color-border-strong);
+	.tool-entry {
+		padding: 1.5rem 0;
+		border-bottom: 1px solid var(--color-border-subtle);
 	}
 
 	.tool-header {
 		display: flex;
-		align-items: center;
+		flex-wrap: wrap;
+		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.75rem;
+		gap: 0.35rem 1rem;
+		margin-bottom: 0.5rem;
 	}
 
-	.tool-identity {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.65rem;
-		min-width: 0;
-	}
-
-	.tool-mark {
-		width: 22px;
-		height: 22px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		color: var(--color-accent);
-		flex-shrink: 0;
-	}
-
-	.tool-mark svg {
-		width: 100%;
-		height: 100%;
-	}
-
-	.tool-identity h3 {
+	h3 {
 		margin: 0;
-		font-size: 1.6rem;
+		font-size: clamp(1.45rem, 2.8vw, 1.75rem);
 		color: var(--color-primary);
-		line-height: 1.1;
+	}
+
+	h3 a {
+		color: inherit;
+		transition: color 0.15s ease;
+	}
+
+	h3 a:hover {
+		color: var(--color-accent-bright);
+	}
+
+	.tool-links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.02em;
+	}
+
+	.tool-links a {
+		color: var(--color-accent);
+	}
+
+	.tool-links a:hover {
+		color: var(--color-accent-bright);
+	}
+
+	.tool-links .dot {
+		color: var(--color-secondary);
 	}
 
 	.tool-status {
 		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		padding: 0.22rem 0.5rem;
-		border-radius: var(--radius-sm);
-		white-space: nowrap;
-		flex-shrink: 0;
-	}
-
-	.status-live {
-		color: var(--color-accent);
-		border: 1px solid var(--color-border);
-		background: var(--color-accent-dim);
-	}
-
-	.status-dev {
+		font-size: 0.72rem;
+		letter-spacing: 0.03em;
 		color: var(--color-text-muted);
+		padding: 0.18rem 0.5rem;
 		border: 1px solid var(--color-border-subtle);
-		background: transparent;
-	}
-
-	.tool-role {
-		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.02em;
-		color: var(--color-accent);
+		border-radius: var(--radius-sm);
 	}
 
 	.tool-description {
 		margin: 0;
-		font-family: var(--font-sans);
-		font-size: 0.94rem;
-		line-height: 1.62;
 		color: var(--color-text-muted);
+		font-family: var(--font-serif);
+		font-size: 1.06rem;
+		line-height: 1.62;
+		max-width: 66ch;
 	}
 
-	.tool-actions {
-		margin-top: auto;
-		padding-top: 0.5rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.65rem;
-	}
-
-	.tool-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.4rem;
-		min-height: 38px;
-		padding: 0.5rem 0.95rem;
-		border-radius: var(--radius-sm);
-		font-family: var(--font-sans);
-		font-size: 0.85rem;
-		font-weight: 500;
-		transition:
-			background-color 0.15s ease,
-			border-color 0.15s ease,
-			color 0.15s ease;
-	}
-
-	.tool-btn-primary {
-		background: var(--color-accent);
-		color: #110f0b;
-		border: 1px solid var(--color-accent);
-		font-weight: 600;
-	}
-
-	.tool-btn-primary:hover {
-		background: var(--color-accent-bright);
-		border-color: var(--color-accent-bright);
-		color: #110f0b;
-	}
-
-	.tool-btn-secondary {
-		background: rgba(14, 14, 18, 0.82);
-		color: var(--color-primary);
-		border: 1px solid var(--color-border-strong);
-	}
-
-	.tool-btn-secondary:hover {
-		background: var(--color-surface-hover);
-		border-color: var(--color-accent);
-		color: var(--color-accent-bright);
-	}
-
-	.tools-access-note {
+	.tools-note {
 		margin: 1.15rem 0 0;
 		font-family: var(--font-sans);
-		font-size: 0.86rem;
+		font-size: 0.85rem;
 		line-height: 1.6;
 		color: var(--color-text-muted);
 	}
 
-	.tools-access-note a {
+	.tools-note a {
 		color: var(--color-accent-bright);
 		text-decoration: underline;
 		text-decoration-color: rgba(201, 166, 107, 0.45);
 		text-underline-offset: 3px;
 	}
 
-	.tools-access-note a:hover {
+	.tools-note a:hover {
 		text-decoration-color: var(--color-accent-bright);
 	}
 
-	@media (max-width: 720px) {
-		.tools-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
 	@media (max-width: 640px) {
-		.tool-card {
-			padding: 1.4rem 1.35rem;
+		.tool-entry {
+			padding: 1.3rem 0;
 		}
 
-		.tool-btn {
+		.tool-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.tool-links a {
 			min-height: 44px;
+			display: inline-flex;
+			align-items: center;
 		}
 	}
 </style>

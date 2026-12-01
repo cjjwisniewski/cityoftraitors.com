@@ -3,7 +3,7 @@
 ## Open
 
 ### Enable Live Lattice Links Once Milestone 5 Is Deployed
-- **Goal:** Once `lattice.cityoftraitors.com` is provisioned and live, update `CommunityTools.svelte`, `src/routes/+layout.svelte`, and `src/routes/about/+page.svelte` to swap Lattice's status tag (`In Development` → `Live`), add direct Launch (`LATTICE_URL`) and Interactive Demo (`https://lattice.cityoftraitors.com/demo`) CTAs, and point the footer `Lattice` link directly to `LATTICE_URL` instead of `/#tools`.
+- **Goal:** Once `lattice.cityoftraitors.com` is provisioned and live, update `CommunityTools.svelte`, `src/routes/+layout.svelte`, and `src/routes/about/+page.svelte` to remove Lattice's `"In Development"` tag, link the `Lattice` title and add `lattice.cityoftraitors.com` / `Demo` links in `CommunityTools.svelte`, and point the footer `Lattice` link directly to `LATTICE_URL` instead of `/#tools`.
 
 ### Publish Additional Chronicles / Tournament Reports
 - **Goal:** Add 2–3+ more Premodern / Legacy tournament reports or deck writeups under `cityoftraitors.com/src/lib/posts/` to build out the Chronicles feed and make the archive feel active (the tag filter bar on `/` automatically activates once more than one post is published).
