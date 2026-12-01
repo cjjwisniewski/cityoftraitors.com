@@ -5,3 +5,19 @@
 ### Publish Additional Chronicles / Tournament Reports
 - **Goal:** Add 2–3+ more Premodern / Legacy tournament reports or deck writeups under `cityoftraitors.com/src/lib/posts/` to build out the Chronicles feed and make the archive feel active (the tag filter bar on `/` automatically activates once more than one post is published).
 - **Formatting Reminder:** Include `title`, `date` (`YYYY-MM-DD`), `description`, `author`, and `tags` in frontmatter, and host any post photography locally under `cityoftraitors.com/static/assets/posts/<slug>/`.
+
+### Discord Apps, Branding & Community Posts
+- **Icons to Create & Upload (512×512 PNG, Esper Etherium shared design language):**
+  - **City of Traitors (`1577149423186739350`):** New community emblem icon for the shared OAuth portal (consistent with `cityoftraitors.com`, Seeker, and Lattice).
+  - **Seeker (`1352378366946447441`):** Updated Esper Etherium bot icon aligned with `seeker.cityoftraitors.com/static/icon-512.png` / `logo.svg`.
+- **Ready-to-Paste Discord App Descriptions (≤ 400 chars):**
+  - **City of Traitors (`1577149423186739350`):**
+    > `Official sign-in portal for the City of Traitors Eternal Magic: The Gathering community — providing single sign-on across Seeker, Lattice, and cityoftraitors.com.`
+  - **Seeker (`1352378366946447441`):**
+    > `Automated Magic: The Gathering stock tracker and alert bot for City of Traitors. Monitors global marketplaces 24/7 and delivers instant restock DMs, daily digests, and /seeker slash commands.`
+- **Discord Portal Checklist:**
+  - **`City of Traitors` (`1577149423186739350`):** Do **NOT** invite to the Discord server (OAuth-only app; `GET /users/@me/guilds/{id}/member` uses the user's OAuth token). Confirm *OAuth2 → Redirects* includes `https://seeker.azure-api.net/auth/callback` and **`https://lattice.azure-api.net/auth/callback`** (plus `http://localhost:7071/api/callback` if needed for local dev).
+  - **`Seeker` (`1352378366946447441`):** After verifying live Seeker sign-in works via `City of Traitors`, remove legacy OAuth2 Redirect URIs under *OAuth2 → Redirects*. **Keep untouched:** Bot Token, Public Key, Interactions Endpoint URL (`https://seeker.azure-api.net/auth/discordInteractions`), and Bot server membership/permissions.
+- **Community Discord Posts (`#welcome`, `#rules`, Onboarding):**
+  - Do **NOT** switch these posts to the `City of Traitors` app—they are posted via the **"Tezzeret" channel webhook** (created and managed by the Seeker bot in `seeker_functions/scripts/provision_discord_server.py`), and an OAuth-only app has no bot/webhook capability.
+  - Once Lattice is live and the new `City of Traitors` icon is uploaded, update the `#welcome` and `#rules` embed text + thumbnail/footer icons in `provision_discord_server.py` (still sent via the Tezzeret webhook) so they introduce the full suite (`cityoftraitors.com`, `seeker.cityoftraitors.com`, `lattice.cityoftraitors.com`) instead of Seeker alone.
