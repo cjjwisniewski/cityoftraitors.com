@@ -1,0 +1,16 @@
+# City of Traitors
+
+> Editorial Magic: The Gathering blog and community hub for old-frame formats, Premodern, Legacy deck lists, tournament reports, and community tools.
+
+## Public Pages
+
+- [Chronicles (Home)](https://cityoftraitors.com/): Latest tournament reports, rogue brews, and tag-filtered articles.
+- [About](https://cityoftraitors.com/about/): About the City of Traitors community and Discord server.
+- [Tapping for 2 colorless at the Buckeye Brawl](https://cityoftraitors.com/blog/20260223/): Premodern Prison Breach tournament report.
+- [RSS Feed](https://cityoftraitors.com/rss.xml): Full RSS feed of published Chronicles.
+- [Sitemap](https://cityoftraitors.com/sitemap.xml): XML sitemap of public pages and articles.
+
+## Community Tools
+
+- [Seeker](https://seeker.cityoftraitors.com/): Multi-marketplace MTG card stock tracker, historical pricing engine, and Discord DM alert platform ([llms.txt](https://seeker.cityoftraitors.com/llms.txt)).
+- [Lattice](https://lattice.cityoftraitors.com/): Premodern and Legacy matchup matrix, tournament log, and 75-card decklist telemetry with MCP support ([llms.txt](https://lattice.cityoftraitors.com/llms.txt)).
