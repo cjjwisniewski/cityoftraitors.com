@@ -1,6 +1,8 @@
 @font-face {
 	font-family: 'Goudy Medieval';
 	src: url('/assets/goudy_medieval_alternate.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
 	font-display: swap;
 }
 
@@ -20,12 +22,12 @@
 	--color-primary: #111622;
 	--color-secondary: #647085;
 
-	/* Etched Etherium Gold flagship accent + Esper Cobalt link/hover */
-	--color-accent: #9a7328;
-	--color-accent-bright: #7d5c1e;
+	/* Etched Etherium Gold flagship accent */
+	--color-accent: #84611f;
+	--color-accent-bright: #6b4e16;
 	--color-text-on-accent: #ffffff;
-	--color-accent-dim: rgba(154, 115, 40, 0.12);
-	--color-cobalt: #1d4f91;
+	--color-accent-dim: rgba(132, 97, 31, 0.12);
+	--color-backdrop: rgba(2, 6, 23, 0.72);
 	--color-border: #d4dce7;
 	--color-border-hover: #b2bfd2;
 	--color-border-strong: rgba(154, 115, 40, 0.36);
@@ -74,15 +76,15 @@
 
 	--color-text: #e8edf5;
 	--color-text-secondary: #9aa7bc;
-	--color-text-muted: #72829c;
+	--color-text-muted: #8494ad;
 	--color-primary: #e8edf5;
-	--color-secondary: #72829c;
+	--color-secondary: #8494ad;
 
 	--color-accent: #d4a84f;
 	--color-accent-bright: #e4c58e;
 	--color-text-on-accent: #0b0f17;
 	--color-accent-dim: rgba(212, 168, 79, 0.14);
-	--color-cobalt: #4d88e5;
+	--color-backdrop: rgba(2, 6, 23, 0.78);
 	--color-border: #253044;
 	--color-border-hover: #384763;
 	--color-border-strong: rgba(212, 168, 79, 0.4);
@@ -112,8 +114,6 @@ html {
 
 body {
 	background-color: var(--color-bg);
-	background-image: var(--lattice-bg);
-	background-size: var(--lattice-size) var(--lattice-size);
 	color: var(--color-text);
 	font-family: var(--font-sans);
 	font-size: 16px;
@@ -130,28 +130,51 @@ body {
 		color 0.24s ease;
 }
 
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image: var(--lattice-bg);
+	background-size: var(--lattice-size) var(--lattice-size);
+	mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, rgba(0, 0, 0, 0.9) 25%, transparent 95%);
+	-webkit-mask-image: radial-gradient(
+		ellipse 85% 75% at 50% 20%,
+		rgba(0, 0, 0, 0.9) 25%,
+		transparent 95%
+	);
+}
+
 .app-container {
 	position: relative;
 	z-index: 1;
 }
 
 ::selection {
-	background: rgba(201, 166, 107, 0.28);
+	background: var(--color-accent-dim);
 	color: var(--color-primary);
 }
 
 h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h2 {
 	font-family: var(--font-display);
 	color: var(--color-primary);
 	margin-top: 0;
 	font-weight: 400;
 	letter-spacing: 0.015em;
 	line-height: 1.18;
+}
+
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-serif);
+	color: var(--color-primary);
+	margin-top: 0;
+	font-weight: 600;
+	line-height: 1.25;
 }
 
 a {

@@ -1,15 +1,6 @@
 <script>
-	import { getContext } from 'svelte';
 	import CommunityTools from '$lib/components/CommunityTools.svelte';
-	import { DISCORD_INVITE_URL, SEEKER_URL, SEEKER_DEMO_URL } from '$lib/constants.js';
-
-	/** @type {((event: MouseEvent) => void) | undefined} */
-	const openDiscordModal = getContext('openDiscordModal');
-
-	/** @param {MouseEvent} event */
-	function handleDiscordClick(event) {
-		openDiscordModal?.(event);
-	}
+	import { LATTICE_URL, SEEKER_URL } from '$lib/constants.js';
 </script>
 
 <svelte:head>
@@ -48,23 +39,17 @@
 				amount of people reading this stuff!
 			</p>
 			<p>
-				Some of you reading this will be here for that stuff, and the others will be here for the
-				tools I've built for the community &mdash;
+				Some of you reading this will be here for the tournament reports, and others for the
+				companion tools I've built for the community &mdash;
 				<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a> and
-				<strong>Lattice</strong>. Both sign in through the
-				<a
-					href={DISCORD_INVITE_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					on:click={handleDiscordClick}
-				>City of Traitors Discord</a>, and Seeker also has a
-				<a href={SEEKER_DEMO_URL} target="_blank" rel="noopener noreferrer">demo</a>
-				if you want to poke around first.
+				<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">Lattice</a>.
 			</p>
 		</div>
 	</article>
 
-	<CommunityTools id="community-tools" />
+	<section class="about-card">
+		<CommunityTools id="community-tools" />
+	</section>
 </div>
 
 <style>
@@ -91,7 +76,7 @@
 
 	.prose {
 		font-family: var(--font-serif);
-		font-size: 1.2rem;
+		font-size: 1.15rem;
 		line-height: 1.78;
 		color: var(--color-text);
 	}
@@ -106,13 +91,14 @@
 	}
 
 	.prose a {
-		color: var(--color-accent-bright);
+		color: var(--color-accent);
 		text-decoration: underline;
-		text-decoration-color: rgba(201, 166, 107, 0.45);
+		text-decoration-color: var(--color-border-strong);
 		text-underline-offset: 3px;
 	}
 
 	.prose a:hover {
+		color: var(--color-accent-bright);
 		text-decoration-color: var(--color-accent-bright);
 	}
 

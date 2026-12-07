@@ -101,7 +101,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1.25rem;
-		background: rgba(6, 6, 8, 0.84);
+		background: var(--color-backdrop);
 	}
 
 	.modal-dismiss {
@@ -122,7 +122,7 @@
 		border-radius: var(--radius-md);
 		background: var(--color-surface);
 		border: 1px solid var(--color-border-strong);
-		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+		box-shadow: var(--shadow-lg);
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
@@ -152,13 +152,16 @@
 
 	.modal-close:hover {
 		color: var(--color-primary);
-		background: rgba(255, 255, 255, 0.05);
+		background: var(--color-surface-hover);
 		border-color: var(--color-border);
 	}
 
 	.modal-card h2 {
 		margin: 0;
-		font-size: 1.55rem;
+		font-family: var(--font-sans);
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
 		color: var(--color-primary);
 	}
 

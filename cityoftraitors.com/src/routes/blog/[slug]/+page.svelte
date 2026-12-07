@@ -192,7 +192,7 @@
 <style>
 	.progress-track {
 		position: fixed;
-		top: 0;
+		top: var(--nav-height);
 		left: 0;
 		width: 100%;
 		height: 2px;
@@ -221,9 +221,9 @@
 	}
 
 	.breadcrumb a {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		letter-spacing: 0.03em;
+		font-family: var(--font-sans);
+		font-size: 0.84rem;
+		font-weight: 500;
 		color: var(--color-text-muted);
 	}
 
@@ -258,9 +258,9 @@
 
 	.copy-link-btn {
 		margin-left: auto;
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
-		letter-spacing: 0.02em;
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		font-weight: 500;
 		color: var(--color-text-muted);
 		background: transparent;
 		border: none;
@@ -301,7 +301,7 @@
 
 	.content {
 		font-family: var(--font-serif);
-		font-size: 1.16rem;
+		font-size: 1.15rem;
 		line-height: 1.78;
 		color: var(--color-text);
 		max-width: var(--prose-width);
@@ -323,11 +323,12 @@
 	}
 
 	.content :global(h3) {
-		font-family: var(--font-display);
-		font-size: 1.48rem;
+		font-family: var(--font-serif);
+		font-size: 1.38rem;
+		font-weight: 600;
 		margin-top: 2.25rem;
 		margin-bottom: 0.75rem;
-		color: var(--color-accent-bright);
+		color: var(--color-primary);
 	}
 
 	.content :global(p) {
@@ -336,13 +337,14 @@
 	}
 
 	.content :global(a) {
-		color: var(--color-accent-bright);
+		color: var(--color-accent);
 		text-decoration: underline;
-		text-decoration-color: rgba(201, 166, 107, 0.45);
+		text-decoration-color: var(--color-border-strong);
 		text-underline-offset: 3px;
 	}
 
 	.content :global(a:hover) {
+		color: var(--color-accent-bright);
 		text-decoration-color: var(--color-accent-bright);
 	}
 
@@ -403,7 +405,7 @@
 		margin: 2.25rem auto;
 		border-radius: var(--radius-md);
 		border: 1px solid var(--color-border);
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+		box-shadow: var(--shadow-md);
 		cursor: zoom-in;
 	}
 
@@ -435,9 +437,9 @@
 	}
 
 	.back-link a {
-		font-family: var(--font-mono);
-		font-size: 0.84rem;
-		letter-spacing: 0.03em;
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		font-weight: 500;
 	}
 
 	@media (max-width: 640px) {

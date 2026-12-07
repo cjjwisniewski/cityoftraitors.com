@@ -20,10 +20,28 @@
 	</div>
 
 	<div class="tools-list">
-		<article class="tool-entry">
+		<article class="tool-entry tool-seeker">
 			<div class="tool-header">
 				<h3>
-					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a>
+					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">
+						<svg class="tool-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+							<circle cx="46" cy="46" r="32" stroke="currentColor" stroke-width="6" />
+							<line
+								x1="69"
+								y1="69"
+								x2="91"
+								y2="91"
+								stroke="currentColor"
+								stroke-width="8.5"
+								stroke-linecap="round"
+							/>
+							<path
+								d="M46 24L52 40L68 46L52 52L46 68L40 52L24 46L40 40Z"
+								fill="currentColor"
+							/>
+						</svg>
+						<span>Seeker</span>
+					</a>
 				</h3>
 				<div class="tool-links">
 					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">
@@ -39,10 +57,29 @@
 			</p>
 		</article>
 
-		<article class="tool-entry">
+		<article class="tool-entry tool-lattice">
 			<div class="tool-header">
 				<h3>
-					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">Lattice</a>
+					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">
+						<svg class="tool-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+							<polygon
+								points="50,9 91,50 50,91 9,50"
+								stroke="currentColor"
+								stroke-width="6"
+								stroke-linejoin="miter"
+							/>
+							<line x1="29.5" y1="29.5" x2="41.5" y2="41.5" stroke="currentColor" stroke-width="4.5" />
+							<line x1="58.5" y1="58.5" x2="70.5" y2="70.5" stroke="currentColor" stroke-width="4.5" />
+							<line x1="70.5" y1="29.5" x2="58.5" y2="41.5" stroke="currentColor" stroke-width="4.5" />
+							<line x1="41.5" y1="58.5" x2="29.5" y2="70.5" stroke="currentColor" stroke-width="4.5" />
+							<path
+								fill="currentColor"
+								fill-rule="evenodd"
+								d="M 50 33 L 67 50 L 50 67 L 33 50 Z M 50 42 L 58 50 L 50 58 L 42 50 Z"
+							/>
+						</svg>
+						<span>Lattice</span>
+					</a>
 				</h3>
 				<div class="tool-links">
 					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">
@@ -99,13 +136,22 @@
 	}
 
 	.tools-list {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		gap: 0.9rem;
+		margin-top: 1.25rem;
 	}
 
 	.tool-entry {
-		padding: 1.5rem 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+		padding: 1.25rem 1.35rem;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border-subtle);
+		border-left: 2px solid var(--color-border-strong);
+		border-radius: var(--radius-md);
+		transition: border-color 0.15s ease;
+	}
+
+	.tool-entry:hover {
+		border-color: var(--color-border-hover);
 	}
 
 	.tool-header {
@@ -114,18 +160,30 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.35rem 1rem;
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.45rem;
 	}
 
 	h3 {
 		margin: 0;
-		font-size: clamp(1.45rem, 2.8vw, 1.75rem);
+		font-family: var(--font-sans);
+		font-size: 1.15rem;
+		font-weight: 600;
 		color: var(--color-primary);
 	}
 
 	h3 a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 		color: inherit;
 		transition: color 0.15s ease;
+	}
+
+	.tool-mark {
+		width: 1.15rem;
+		height: 1.15rem;
+		color: var(--color-accent);
+		flex-shrink: 0;
 	}
 
 	h3 a:hover {
@@ -172,13 +230,14 @@
 	}
 
 	.tools-note a {
-		color: var(--color-accent-bright);
+		color: var(--color-accent);
 		text-decoration: underline;
-		text-decoration-color: rgba(201, 166, 107, 0.45);
+		text-decoration-color: var(--color-border-strong);
 		text-underline-offset: 3px;
 	}
 
 	.tools-note a:hover {
+		color: var(--color-accent-bright);
 		text-decoration-color: var(--color-accent-bright);
 	}
 

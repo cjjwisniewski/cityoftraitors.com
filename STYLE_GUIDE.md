@@ -15,27 +15,28 @@ This guide defines the visual, typographic, and UI conventions for **cityoftrait
 
 ## 2. Color Palette & Tokens
 
-Defined in `cityoftraitors.com/src/app.css`:
+Defined in `cityoftraitors.com/src/app.css` (sharing the Mineral Platinum light / Esper Vault dark neutral base with Seeker and Lattice, anchored by burnished Etherium Gold):
 
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| `--color-bg` | `#0b0b0d` | Primary page canvas (deep obsidian) |
-| `--color-bg-elevated` | `#121216` | Elevated sections and hero container |
-| `--color-surface` | `#16161b` | Card and article backgrounds |
-| `--color-surface-hover` | `#1c1c23` | Interactive card hover state |
-| `--color-primary` | `#f2ece1` | Headings and high-emphasis text |
-| `--color-text` | `#d6cfc2` | Body and article prose |
-| `--color-text-muted` | `#938c7f` | Captions, descriptions, secondary links |
-| `--color-secondary` | `#756e63` | Dividers, disclaimers, muted metadata |
-| `--color-accent` | `#c9a66b` | Burnished *Exodus* gold (links, borders, CTAs) |
-| `--color-accent-bright` | `#e4c58e` | Hover states, active highlights, progress bar |
-| `--color-accent-dim` | `rgba(201, 166, 107, 0.16)` | Active nav pills, subtle badges, author avatar |
-| `--color-border` | `rgba(201, 166, 107, 0.18)` | Standard framed borders |
-| `--color-border-strong` | `rgba(201, 166, 107, 0.42)` | Card hover borders and active outlines |
-| `--color-border-subtle` | `rgba(255, 255, 255, 0.07)` | Resting card borders and section rules |
+| Token | Light ("Mineral Platinum") | Dark ("Esper Vault") | Usage |
+| :--- | :--- | :--- | :--- |
+| `--color-bg` | `#f3f5f8` | `#0b0f17` | Primary page canvas |
+| `--color-bg-secondary` | `#eaeef4` | `#121824` | Recessed plates, code blocks |
+| `--color-bg-elevated` | `#ffffff` | `#171f2e` | Sticky header, footer, elevated containers |
+| `--color-surface` | `#ffffff` | `#171f2e` | Card and article backgrounds |
+| `--color-surface-hover` | `#e4eaf3` | `#1f2a3d` | Interactive hover state |
+| `--color-primary` | `#111622` | `#e8edf5` | Headings and high-emphasis text |
+| `--color-text` | `#111622` | `#e8edf5` | Body and article prose |
+| `--color-text-muted` | `#647085` | `#8494ad` | Captions, descriptions, secondary links |
+| `--color-secondary` | `#647085` | `#8494ad` | Dividers, disclaimers, muted metadata |
+| `--color-accent` | `#84611f` | `#d4a84f` | Burnished *Exodus* gold (links, borders, CTAs) |
+| `--color-accent-bright` | `#6b4e16` | `#e4c58e` | Hover states, active highlights, progress bar |
+| `--color-accent-dim` | `rgba(132, 97, 31, 0.12)` | `rgba(212, 168, 79, 0.14)` | Selection tint, subtle badges |
+| `--color-border` | `#d4dce7` | `#253044` | Standard framed borders |
+| `--color-border-strong` | `rgba(154, 115, 40, 0.36)` | `rgba(212, 168, 79, 0.4)` | Card hover borders and active outlines |
+| `--color-border-subtle` | `#e2e8f0` | `#1e2738` | Resting card borders and section rules |
 
 ### Background Pattern
-The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exodus* nested-diamond lattice in `body::before` (`z-index: 0`, with `.app-container` at `z-index: 1`) masked with a radial vignette. This `64px` diamond lattice is the shared suite through-line across `cityoftraitors.com` (burnished gold with ivory center point), **Seeker** (dot-free Esper cobalt/azure), and **Lattice** (dot-free Mycosynth teal).
+The `body` background pairs the canvas with a `64px × 64px` diamond lattice in `body::before` (`z-index: 0`, with `.app-container` at `z-index: 1`) masked with a soft radial vignette so diagonal lines never cut behind body prose. This `64px` diamond lattice is the shared suite through-line across `cityoftraitors.com` (burnished gold), **Seeker** (Esper cobalt/azure), and **Lattice** (Mycosynth teal).
 
 ---
 
@@ -43,10 +44,10 @@ The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exod
 
 | Role | Variable | Font Stack | Usage |
 | :--- | :--- | :--- | :--- |
-| **Display** | `--font-display` | `'Goudy Medieval', 'Newsreader', Georgia, serif` | Brand wordmark, `h1`–`h6`, article section headers |
-| **Editorial Prose** | `--font-serif` | `'Newsreader', Georgia, 'Times New Roman', serif` | Article body (`1.16rem`, `1.78` line-height), hero subtitle, lead text, blockquotes |
-| **UI & Chrome** | `--font-sans` | `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` | Navigation links, buttons, card descriptions, footer |
-| **Metadata & Code** | `--font-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | Dates, reading time, breadcrumbs, entry counts, `code`/`pre` blocks |
+| **Display** | `--font-display` | `'Goudy Medieval', 'Newsreader Variable', 'Newsreader', Georgia, serif` | Brand wordmark, `h1`, major section `h2` |
+| **Editorial Prose** | `--font-serif` | `'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif` | Article body (`1.15rem`, `1.78` line-height), `h3`–`h6` subheaders, hero subtitle, lead text, blockquotes |
+| **UI & Chrome** | `--font-sans` | `'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` | Navigation links, buttons, breadcrumbs, modal titles, footer |
+| **Metadata & Code** | `--font-mono` | `'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | Dates, reading time, tags, tool URLs, `code`/`pre` blocks |
 
 ### Heading & Prose Rules
 - Display headings use `font-weight: 400`, `letter-spacing: 0.015em`, and `line-height: 1.18`.
@@ -59,9 +60,10 @@ The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exod
 
 - **Max Container Width**: `--max-width: 1120px` (header, main, footer).
 - **Editorial Column Width**: `820px` (Chronicles feed, blog post card, About layout).
-- **Border Radii**:
-  - `--radius-sm`: `2px` (buttons, inner hero frame)
-  - `--radius-md` / `--radius-lg`: `4px` (hero showcase, article container, about/seeker panels, modals, images)
+- **Border Radii** (shared 3-token scale across the suite):
+  - `--radius-xs`: `4px` (inline code, tags, theme toggle active tab)
+  - `--radius-sm`: `6px` (buttons, modal controls, theme toggle container)
+  - `--radius-md` / `--radius-lg`: `8px` (hero showcase, article container, about/tool panels, modals, images)
 - **Card Elevation**: Flat `--color-surface` fill with crisp `1px` borders — avoid rounded `999px` pill chrome, diagonal gradient washes, or ambient glow shadows.
 
 ---
@@ -69,14 +71,14 @@ The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exod
 ## 5. Components & Motifs
 
 - **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#16161b` fill, `#c9a66b` outer/inner strokes, and a `#f2ece1` ivory center point). This diamond geometry is echoed in the footer divider ornament.
-- **Sticky Header**: Solid elevated obsidian (`--color-bg-elevated`, `#121216`) with a `1px` gold hairline bottom border and flat underlined active nav links — no `backdrop-filter` glassmorphism blur, matching Seeker and Lattice.
+- **Sticky Header**: Solid elevated surface (`--color-bg-elevated`) with a `2px` top gold stripe, `1px` hairline bottom border, and flat underlined active nav links — no `backdrop-filter` glassmorphism blur, matching Seeker and Lattice.
 - **Hero Showcase**: Uses `/assets/city_of_traitors.webp` behind a bottom-up editorial vignette, framed by a clean inset hairline border (`.hero-frame`), with bottom-left typography so the artwork breathes.
 - **Buttons**:
   - `.btn-primary`: Solid `--color-accent` background with `#110f0b` dark ink text (no drop-shadow glow).
   - `.btn-secondary`: Dark surface (`rgba(14, 14, 18, 0.82)`) with `--color-border-strong` outline.
 - **Chronicle Reading View**:
-  - Fixed `2px` flat burnished-gold reading progress hairline at the top of the viewport.
-  - `← Back to Chronicles` monospace breadcrumb and inline `·`-separated monospace tags.
+  - Fixed `2px` flat burnished-gold reading progress hairline positioned flush below the sticky header (`top: var(--nav-height)`).
+  - `← Back to Chronicles` UI link and inline `·`-separated monospace tags.
   - Clean italic editorial author colophon separated by a `1px` hairline (no circular initials avatar).
 
 ---

@@ -55,13 +55,14 @@
 
 	.theme-option {
 		padding: 0.35rem 0.5rem;
-		border: none;
+		border: 1px solid transparent;
 		background: none;
 		cursor: pointer;
 		border-radius: var(--radius-xs);
-		color: var(--color-text-secondary);
+		color: var(--color-text-muted);
 		transition:
 			background-color 0.2s ease,
+			border-color 0.2s ease,
 			color 0.2s ease;
 		display: flex;
 		justify-content: center;
@@ -74,8 +75,9 @@
 	}
 
 	.theme-option.active {
-		background-color: var(--color-accent);
-		color: var(--color-text-on-accent);
+		background-color: var(--color-bg-elevated);
+		color: var(--color-primary);
+		border-color: var(--color-border-hover);
 		box-shadow: var(--shadow-sm);
 	}
 </style>

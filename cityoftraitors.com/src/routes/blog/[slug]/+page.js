@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import { estimateReadingTime } from '$lib/utils/format.js';
 
 /**
@@ -25,7 +26,7 @@ export const load = async ({ params }) => {
 	const postResolver = posts[key];
 
 	if (!postResolver) {
-		throw new Error(`Post not found: ${params.slug}`);
+		error(404, `Post not found: ${params.slug}`);
 	}
 
 	const post = /** @type {MarkdownModule} */ (await postResolver());

@@ -88,15 +88,13 @@
 				>
 					About
 				</a>
-				<a
-					href={DISCORD_INVITE_URL}
-					class="external-link"
-					target="_blank"
-					rel="noopener noreferrer"
+				<button
+					type="button"
+					class="nav-action"
 					on:click={openDiscordModal}
 				>
-					<span>Discord</span>
-				</a>
+					Discord
+				</button>
 				<ThemeToggle />
 			</nav>
 		</div>
@@ -212,7 +210,8 @@
 		gap: 1.35rem;
 	}
 
-	nav a {
+	nav a,
+	nav .nav-action {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
@@ -221,13 +220,17 @@
 		font-size: 0.9rem;
 		font-weight: 500;
 		color: var(--color-text-muted);
+		background: transparent;
+		border: none;
 		border-bottom: 1.5px solid transparent;
+		cursor: pointer;
 		transition:
 			color 0.15s ease,
 			border-color 0.15s ease;
 	}
 
-	nav a:hover {
+	nav a:hover,
+	nav .nav-action:hover {
 		color: var(--color-primary);
 	}
 
@@ -236,8 +239,12 @@
 		border-bottom-color: var(--color-accent);
 	}
 
-	.external-link {
+	nav .nav-action {
 		color: var(--color-accent);
+	}
+
+	nav .nav-action:hover {
+		color: var(--color-accent-bright);
 	}
 
 	main {
@@ -297,11 +304,10 @@
 
 	.disclaimer {
 		font-family: var(--font-sans);
-		font-size: 0.6875rem;
-		line-height: 1.4;
-		margin: 0.45rem auto 0;
+		font-size: 0.72rem;
+		line-height: 1.45;
+		margin: 0.5rem auto 0;
 		color: var(--color-text-muted);
-		opacity: 0.78;
 	}
 
 	.disclaimer a {
@@ -318,7 +324,9 @@
 
 	@media (max-width: 640px) {
 		.header-content {
-			padding: 0.8rem 1rem;
+			padding: 0.65rem 1rem;
+			flex-wrap: wrap;
+			gap: 0.5rem 0.75rem;
 		}
 
 		.brand-text {
@@ -326,10 +334,12 @@
 		}
 
 		nav {
-			gap: 0.9rem;
+			gap: 0.85rem;
+			margin-left: auto;
 		}
 
-		nav a {
+		nav a,
+		nav .nav-action {
 			min-height: 44px;
 			padding: 0.5rem 0;
 			font-size: 0.85rem;

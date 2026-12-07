@@ -79,9 +79,9 @@
 		width: 42px;
 		height: 42px;
 		border-radius: var(--radius-sm);
-		border: 1px solid var(--color-border-strong);
-		background: var(--color-bg-elevated);
-		color: var(--color-primary);
+		border: 1px solid rgba(212, 168, 79, 0.4);
+		background: #171f2e;
+		color: #e8edf5;
 		font-size: 1.6rem;
 		line-height: 1;
 		cursor: pointer;
@@ -118,9 +118,10 @@
 	}
 
 	.lightbox-figure figcaption {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--color-text-muted);
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 0.92rem;
+		color: #d6cfc2;
 		text-align: center;
 	}
 </style>
