@@ -377,10 +377,6 @@
 			margin-bottom: 2.5rem;
 		}
 
-		.hero-frame {
-			inset: 7px;
-		}
-
 		.filter-tab {
 			min-height: 44px;
 			display: inline-flex;

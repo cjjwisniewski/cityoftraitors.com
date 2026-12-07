@@ -49,7 +49,6 @@
 <svelte:window on:keydown={handleWindowKeydown} />
 
 {#if open}
-	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
 	<div
 		bind:this={modalEl}
 		class="modal-backdrop"
@@ -57,10 +56,14 @@
 		aria-modal="true"
 		aria-labelledby="cot-discord-title"
 		tabindex="-1"
-		on:click={(e) => {
-			if (e.target === e.currentTarget) onClose();
-		}}
 	>
+		<button
+			type="button"
+			class="modal-dismiss"
+			aria-label="Close dialog"
+			tabindex="-1"
+			on:click={onClose}
+		></button>
 		<div class="modal-card">
 			<button type="button" class="modal-close" aria-label="Close dialog" on:click={onClose}>
 				&times;
@@ -101,8 +104,18 @@
 		background: rgba(6, 6, 8, 0.84);
 	}
 
+	.modal-dismiss {
+		position: absolute;
+		inset: 0;
+		border: none;
+		padding: 0;
+		background: transparent;
+		cursor: default;
+	}
+
 	.modal-card {
 		position: relative;
+		z-index: 1;
 		width: 100%;
 		max-width: 460px;
 		padding: 1.85rem;

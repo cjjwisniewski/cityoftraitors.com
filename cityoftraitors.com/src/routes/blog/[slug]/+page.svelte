@@ -1,6 +1,7 @@
 <script>
-	import { onMount, tick } from 'svelte';
+	import { onMount } from 'svelte';
 	import { authors } from '$lib/authors.js';
+	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
 	import { formatPostDate } from '$lib/utils/format.js';
 
 	export let data;
@@ -9,8 +10,8 @@
 	let copiedLink = false;
 	/** @type {{ src: string; alt: string } | null} */
 	let lightboxImage = null;
-	/** @type {HTMLButtonElement | null} */
-	let lightboxCloseBtn = null;
+	/** @type {HTMLElement | null} */
+	let contentEl = null;
 	/** @type {HTMLElement | null} */
 	let lastFocusedImage = null;
 
@@ -35,18 +36,14 @@
 		}
 	}
 
-	/** @param {MouseEvent} event */
-	async function handleContentClick(event) {
-		if (event.target instanceof HTMLImageElement && event.target.src) {
-			lastFocusedImage = event.target;
-			lightboxImage = {
-				src: event.target.currentSrc || event.target.src,
-				alt: event.target.alt || data.title
-			};
-			document.body.style.overflow = 'hidden';
-			await tick();
-			lightboxCloseBtn?.focus();
-		}
+	/** @param {HTMLImageElement} img */
+	function openLightboxForImage(img) {
+		lastFocusedImage = img;
+		lightboxImage = {
+			src: img.currentSrc || img.src,
+			alt: img.alt || data.title
+		};
+		document.body.style.overflow = 'hidden';
 	}
 
 	function closeLightbox() {
@@ -56,15 +53,34 @@
 		lastFocusedImage = null;
 	}
 
-	/** @param {KeyboardEvent} event */
-	function handleKeydown(event) {
-		if (event.key === 'Escape' && lightboxImage) {
-			closeLightbox();
-		}
-	}
-
 	onMount(() => {
 		updateScrollProgress();
+		if (!contentEl) return;
+
+		const imgs = Array.from(contentEl.querySelectorAll('img'));
+		const cleanups = imgs.map((img) => {
+			img.tabIndex = 0;
+			img.setAttribute('role', 'button');
+			img.setAttribute('aria-label', img.alt ? `Expand image: ${img.alt}` : 'Expand image');
+			const onClick = () => openLightboxForImage(img);
+			/** @param {KeyboardEvent} event */
+			const onKeydown = (event) => {
+				if (event.key === 'Enter' || event.key === ' ') {
+					event.preventDefault();
+					openLightboxForImage(img);
+				}
+			};
+			img.addEventListener('click', onClick);
+			img.addEventListener('keydown', onKeydown);
+			return () => {
+				img.removeEventListener('click', onClick);
+				img.removeEventListener('keydown', onKeydown);
+			};
+		});
+
+		return () => {
+			for (const cleanup of cleanups) cleanup();
+		};
 	});
 	$: canonicalUrl = `https://cityoftraitors.com/blog/${data.slug}/`;
 	$: structuredDataTag = `<script type="application/ld+json">${JSON.stringify({
@@ -87,7 +103,7 @@
 	})}<\/script>`;
 </script>
 
-<svelte:window on:scroll={updateScrollProgress} on:resize={updateScrollProgress} on:keydown={handleKeydown} />
+<svelte:window on:scroll={updateScrollProgress} on:resize={updateScrollProgress} />
 
 <svelte:head>
 	<title>{data.title} - City of Traitors</title>
@@ -152,8 +168,7 @@
 		{/if}
 	</header>
 
-	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-	<div class="content" on:click={handleContentClick}>
+	<div class="content" bind:this={contentEl}>
 		<svelte:component this={data.content} />
 	</div>
 
@@ -172,35 +187,7 @@
 	</div>
 </article>
 
-{#if lightboxImage}
-	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
-	<div
-		class="lightbox-backdrop"
-		role="dialog"
-		aria-modal="true"
-		aria-label="Expanded image preview"
-		tabindex="-1"
-		on:click={(e) => {
-			if (e.target === e.currentTarget) closeLightbox();
-		}}
-	>
-		<button
-			bind:this={lightboxCloseBtn}
-			type="button"
-			class="lightbox-close"
-			aria-label="Close image preview"
-			on:click={closeLightbox}
-		>
-			&times;
-		</button>
-		<figure class="lightbox-figure">
-			<img src={lightboxImage.src} alt={lightboxImage.alt} />
-			{#if lightboxImage.alt}
-				<figcaption>{lightboxImage.alt}</figcaption>
-			{/if}
-		</figure>
-	</div>
-{/if}
+<ImageLightbox image={lightboxImage} onClose={closeLightbox} />
 
 <style>
 	.progress-track {
@@ -418,67 +405,6 @@
 		border: 1px solid var(--color-border);
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 		cursor: zoom-in;
-	}
-
-	.lightbox-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: 300;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1.5rem;
-		background: rgba(6, 6, 8, 0.92);
-	}
-
-	.lightbox-close {
-		position: fixed;
-		top: 1rem;
-		right: 1rem;
-		width: 42px;
-		height: 42px;
-		border-radius: var(--radius-sm);
-		border: 1px solid var(--color-border-strong);
-		background: var(--color-bg-elevated);
-		color: var(--color-primary);
-		font-size: 1.6rem;
-		line-height: 1;
-		cursor: pointer;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.lightbox-close:hover {
-		color: var(--color-accent-bright);
-		border-color: var(--color-accent);
-	}
-
-	.lightbox-figure {
-		margin: 0;
-		max-width: min(1100px, 94vw);
-		max-height: 90vh;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.75rem;
-	}
-
-	.lightbox-figure img {
-		max-width: 100%;
-		max-height: 82vh;
-		width: auto;
-		height: auto;
-		border-radius: var(--radius-md);
-		border: 1px solid var(--color-border-strong);
-		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-	}
-
-	.lightbox-figure figcaption {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--color-text-muted);
-		text-align: center;
 	}
 
 	.post-footer {

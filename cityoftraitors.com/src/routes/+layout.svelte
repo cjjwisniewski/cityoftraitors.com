@@ -5,8 +5,13 @@
 	import DiscordInviteModal from '$lib/components/DiscordInviteModal.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { DISCORD_INVITE_URL, LATTICE_URL, SEEKER_URL } from '$lib/constants.js';
-	import '@fontsource-variable/inter';
-	import '@fontsource-variable/jetbrains-mono';
+	import '@fontsource/ibm-plex-sans/400.css';
+	import '@fontsource/ibm-plex-sans/500.css';
+	import '@fontsource/ibm-plex-sans/600.css';
+	import '@fontsource/ibm-plex-sans/700.css';
+	import '@fontsource/ibm-plex-mono/400.css';
+	import '@fontsource/ibm-plex-mono/500.css';
+	import '@fontsource/ibm-plex-mono/600.css';
 	import '@fontsource-variable/newsreader/opsz.css';
 	import '@fontsource-variable/newsreader/opsz-italic.css';
 	import '../app.css';
@@ -124,9 +129,13 @@
 				</span>
 			</div>
 			<p class="disclaimer">
-				Artwork: <em>City of Traitors</em> by Kev Walker. City of Traitors is unofficial Fan Content
-				permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the
-				materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC.
+				Artwork: <em>City of Traitors</em> by Kev Walker &middot; Unofficial Fan Content under the
+				<a
+					href="https://company.wizards.com/en/legal/fancontentpolicy"
+					target="_blank"
+					rel="noopener noreferrer">Fan Content Policy</a
+				>
+				(&copy;Wizards of the Coast LLC).
 			</p>
 		</div>
 	</footer>
@@ -289,10 +298,21 @@
 		font-family: var(--font-sans);
 		font-size: 0.72rem;
 		line-height: 1.45;
-		max-width: 64ch;
-		margin: 0.5rem auto 0;
+		margin: 0.45rem auto 0;
 		color: var(--color-text-muted);
-		opacity: 0.72;
+		opacity: 0.78;
+	}
+
+	.disclaimer a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: var(--color-border-hover);
+		text-underline-offset: 2px;
+	}
+
+	.disclaimer a:hover {
+		color: var(--color-accent-bright);
+		text-decoration-color: var(--color-accent-bright);
 	}
 
 	@media (max-width: 640px) {

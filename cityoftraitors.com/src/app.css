@@ -41,8 +41,12 @@
 	/* Typefaces */
 	--font-display: 'Goudy Medieval', 'Newsreader Variable', 'Newsreader', Georgia, serif;
 	--font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
-	--font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans:
+		'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+		sans-serif;
+	--font-mono:
+		'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+		monospace;
 
 	/* Shared City of Traitors suite diamond lattice backdrop */
 	--lattice-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z' fill='none' stroke='rgba(154,115,40,0.08)' stroke-width='1'/%3E%3C/svg%3E");
