@@ -59,25 +59,25 @@ The `body` background pairs the canvas with a `64px × 64px` diamond lattice in 
 ## 4. Layout, Radii & Elevation
 
 - **Max Container Width**: `--max-width: 1120px` (header, main, footer).
-- **Editorial Column Width**: `820px` (Chronicles feed, blog post card, About layout).
+- **Editorial Column Width**: `820px` (Chronicles feed, unboxed blog articles, About page, and Community Tools index).
 - **Border Radii** (shared 3-token scale across the suite):
   - `--radius-xs`: `4px` (inline code, tags, theme toggle active tab)
   - `--radius-sm`: `6px` (buttons, modal controls, theme toggle container)
-  - `--radius-md` / `--radius-lg`: `8px` (hero showcase, article container, about/tool panels, modals, images)
-- **Card Elevation**: Flat `--color-surface` fill with crisp `1px` borders — avoid rounded `999px` pill chrome, diagonal gradient washes, or ambient glow shadows.
+  - `--radius-md` / `--radius-lg`: `8px` (hero showcase, code blocks, modals, images)
+- **Editorial Open Canvas**: Chronicles, `/about`, `/blog/[slug]`, and `CommunityTools` sit directly on the open `--color-bg` canvas separated by crisp `1px` hairline rules — avoid wrapping long-form essays in card boxes, nesting cards inside cards, or adding decorative `border-left` / `border-top` callout stripes.
 
 ---
 
 ## 5. Components & Motifs
 
-- **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#16161b` fill, `#c9a66b` outer/inner strokes, and a `#f2ece1` ivory center point). This diamond geometry is echoed in the footer divider ornament.
-- **Sticky Header**: Solid elevated surface (`--color-bg-elevated`) with a `2px` top gold stripe, `1px` hairline bottom border, and flat underlined active nav links — no `backdrop-filter` glassmorphism blur, matching Seeker and Lattice.
-- **Hero Showcase**: Uses `/assets/city_of_traitors.webp` behind a bottom-up editorial vignette, framed by a clean inset hairline border (`.hero-frame`), with bottom-left typography so the artwork breathes.
+- **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#0b0f17` canvas, `#171f2e` inner diamond fill, `#d4a84f` strokes, `#e8edf5` ivory center point).
+- **Sticky Header**: Solid elevated surface (`--color-bg-elevated`) with a `2px` top gold suite bar, `1px` hairline bottom border, and flat underlined active nav links — no `backdrop-filter` glassmorphism blur, matching Seeker and Lattice.
+- **Footer Suite Colophon**: Compact centered monochrome row linking all three sibling marks (`City of Traitors` nested diamond / `Seeker` `{C}`-in-loupe / `Lattice` 2×2 matrix diamond) above the copyright/links row and verbatim Wizards Fan Content Policy notice.
+- **Hero Showcase**: Uses `/assets/city_of_traitors.webp` behind a bottom-up editorial vignette, with bottom-left typography and a single primary CTA so Kev Walker's artwork breathes.
 - **Buttons**:
-  - `.btn-primary`: Solid `--color-accent` background with `#110f0b` dark ink text (no drop-shadow glow).
-  - `.btn-secondary`: Dark surface (`rgba(14, 14, 18, 0.82)`) with `--color-border-strong` outline.
+  - `.btn-primary`: Solid `--color-accent` background with `--color-text-on-accent` ink (`#ffffff` light / `#0b0f17` dark, no drop-shadow glow).
 - **Chronicle Reading View**:
-  - Fixed `2px` flat burnished-gold reading progress hairline positioned flush below the sticky header (`top: var(--nav-height)`).
+  - Fixed `2px` flat burnished-gold reading progress hairline positioned dynamically flush below `.site-header`.
   - `← Back to Chronicles` UI link and inline `·`-separated monospace tags.
   - Clean italic editorial author colophon separated by a `1px` hairline (no circular initials avatar).
 

@@ -7,6 +7,7 @@
 	export let data;
 
 	let scrollProgress = 0;
+	let progressTop = 61;
 	let copiedLink = false;
 	/** @type {{ src: string; alt: string } | null} */
 	let lightboxImage = null;
@@ -22,6 +23,10 @@
 		const scrollTop = window.scrollY || doc.scrollTop;
 		const maxScroll = doc.scrollHeight - doc.clientHeight;
 		scrollProgress = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+		const header = document.querySelector('.site-header');
+		if (header) {
+			progressTop = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+		}
 	}
 
 	async function copyPostLink() {
@@ -130,7 +135,7 @@
 	{@html structuredDataTag}
 </svelte:head>
 
-<div class="progress-track" aria-hidden="true">
+<div class="progress-track" style="top: {progressTop}px" aria-hidden="true">
 	<div class="progress-bar" style="width: {scrollProgress}%"></div>
 </div>
 
@@ -192,7 +197,7 @@
 <style>
 	.progress-track {
 		position: fixed;
-		top: var(--nav-height);
+		top: 61px;
 		left: 0;
 		width: 100%;
 		height: 2px;
@@ -210,10 +215,7 @@
 	.blog-post {
 		max-width: 820px;
 		margin: 0 auto;
-		background: var(--color-surface);
-		padding: 2.75rem 3.25rem 3.25rem;
-		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-md);
+		padding: 0.5rem 0 1.5rem;
 	}
 
 	.breadcrumb {
@@ -444,7 +446,7 @@
 
 	@media (max-width: 640px) {
 		.blog-post {
-			padding: 1.5rem 1.25rem 2rem;
+			padding: 0.25rem 0 1rem;
 		}
 
 		.content {

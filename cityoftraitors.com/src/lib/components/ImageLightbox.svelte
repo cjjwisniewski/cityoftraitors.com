@@ -59,7 +59,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1.5rem;
-		background: rgba(6, 6, 8, 0.92);
+		background: rgba(2, 6, 23, 0.92);
 	}
 
 	.lightbox-dismiss {
@@ -79,7 +79,7 @@
 		width: 42px;
 		height: 42px;
 		border-radius: var(--radius-sm);
-		border: 1px solid rgba(212, 168, 79, 0.4);
+		border: 1px solid #253044;
 		background: #171f2e;
 		color: #e8edf5;
 		font-size: 1.6rem;
@@ -113,7 +113,7 @@
 		width: auto;
 		height: auto;
 		border-radius: var(--radius-md);
-		border: 1px solid var(--color-border-strong);
+		border: 1px solid #253044;
 		box-shadow: var(--shadow-lg);
 	}
 
@@ -121,7 +121,7 @@
 		font-family: var(--font-serif);
 		font-style: italic;
 		font-size: 0.92rem;
-		color: #d6cfc2;
+		color: #9aa7bc;
 		text-align: center;
 	}
 </style>

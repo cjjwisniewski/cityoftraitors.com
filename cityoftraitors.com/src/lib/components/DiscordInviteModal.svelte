@@ -15,7 +15,9 @@
 
 	async function focusPrimaryAction() {
 		await tick();
-		const primaryBtn = modalEl?.querySelector('a[href], button');
+		const primaryBtn = modalEl?.querySelector(
+			'.modal-card .modal-btn-primary, .modal-card a[href], .modal-card button'
+		);
 		if (primaryBtn instanceof HTMLElement) {
 			primaryBtn.focus();
 		}
@@ -30,7 +32,9 @@
 		}
 		if (event.key === 'Tab' && modalEl) {
 			const focusables = Array.from(
-				modalEl.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+				modalEl.querySelectorAll(
+					'.modal-card a[href], .modal-card button:not([disabled]), .modal-card [tabindex]:not([tabindex="-1"])'
+				)
 			).filter((el) => el instanceof HTMLElement);
 			if (focusables.length === 0) return;
 			const first = focusables[0];
@@ -121,7 +125,7 @@
 		padding: 1.85rem;
 		border-radius: var(--radius-md);
 		background: var(--color-surface);
-		border: 1px solid var(--color-border-strong);
+		border: 1px solid var(--color-border);
 		box-shadow: var(--shadow-lg);
 		display: flex;
 		flex-direction: column;

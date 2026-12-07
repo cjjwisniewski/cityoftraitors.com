@@ -204,7 +204,7 @@ button:focus-visible {
 	z-index: 500;
 	padding: 0.6rem 1rem;
 	background: var(--color-accent);
-	color: var(--color-bg);
+	color: var(--color-text-on-accent);
 	font-weight: 600;
 	font-size: 0.9rem;
 	border-radius: var(--radius-sm);
@@ -213,7 +213,7 @@ button:focus-visible {
 
 .skip-link:focus {
 	top: 1rem;
-	color: var(--color-bg);
+	color: var(--color-text-on-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

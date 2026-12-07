@@ -12,5 +12,5 @@
 
 ## Community Tools
 
-- [Seeker](https://seeker.cityoftraitors.com/): Multi-marketplace MTG card stock tracker, historical pricing engine, and Discord DM alert platform ([llms.txt](https://seeker.cityoftraitors.com/llms.txt)).
-- [Lattice](https://lattice.cityoftraitors.com/): Premodern and Legacy matchup matrix, tournament log, and 75-card decklist telemetry with MCP support ([llms.txt](https://lattice.cityoftraitors.com/llms.txt)).
+- [Seeker](https://seeker.cityoftraitors.com/): Automated stock monitoring, price floors, and Discord DM alerts across 9 US, EU, and Asian MTG storefronts ([llms.txt](https://seeker.cityoftraitors.com/llms.txt)).
+- [Lattice](https://lattice.cityoftraitors.com/): Premodern and Legacy matchup matrix, tournament match log, and 75-card decklist tracking with MCP support ([llms.txt](https://lattice.cityoftraitors.com/llms.txt)).

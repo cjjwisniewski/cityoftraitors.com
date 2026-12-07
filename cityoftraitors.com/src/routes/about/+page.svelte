@@ -29,7 +29,7 @@
 </svelte:head>
 
 <div class="about-layout">
-	<article class="about-card">
+	<article class="about-intro">
 		<h1>Welcome to the City of Traitors</h1>
 
 		<div class="prose">
@@ -47,30 +47,27 @@
 		</div>
 	</article>
 
-	<section class="about-card">
-		<CommunityTools id="community-tools" />
-	</section>
+	<CommunityTools id="community-tools" />
 </div>
 
 <style>
 	.about-layout {
 		max-width: 820px;
 		margin: 0 auto;
-		display: grid;
-		gap: 2.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+		padding-top: 0.5rem;
 	}
 
-	.about-card {
-		background: var(--color-surface);
-		padding: 2.5rem 2.75rem;
-		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-md);
+	.about-intro {
+		max-width: var(--prose-width);
 	}
 
 	h1 {
 		font-size: clamp(2.1rem, 4.5vw, 3rem);
-		margin-bottom: 1.75rem;
-		padding-bottom: 1.25rem;
+		margin-bottom: 1.5rem;
+		padding-bottom: 1rem;
 		border-bottom: 1px solid var(--color-border);
 	}
 
@@ -103,8 +100,8 @@
 	}
 
 	@media (max-width: 640px) {
-		.about-card {
-			padding: 1.75rem 1.35rem;
+		.about-layout {
+			gap: 2.75rem;
 		}
 	}
 </style>

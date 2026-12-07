@@ -1,6 +1,12 @@
 <script>
 	import { getContext } from 'svelte';
-	import { DISCORD_INVITE_URL, LATTICE_URL, SEEKER_URL, SEEKER_DEMO_URL } from '$lib/constants.js';
+	import {
+		DISCORD_INVITE_URL,
+		LATTICE_DEMO_URL,
+		LATTICE_URL,
+		SEEKER_DEMO_URL,
+		SEEKER_URL
+	} from '$lib/constants.js';
 
 	export let id = 'tools';
 
@@ -90,6 +96,8 @@
 					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">
 						lattice.cityoftraitors.com &#8599;
 					</a>
+					<span class="dot" aria-hidden="true">&middot;</span>
+					<a href={LATTICE_DEMO_URL} target="_blank" rel="noopener noreferrer">Demo</a>
 				</div>
 			</div>
 			<p class="tool-description">
@@ -106,8 +114,7 @@
 			target="_blank"
 			rel="noopener noreferrer"
 			on:click={handleDiscordClick}
-		>City of Traitors Discord</a>
-		(Seeker also has a public demo if you just want to look around).
+		>City of Traitors Discord</a>, and both include a public demo if you just want to look around.
 	</p>
 </section>
 
@@ -122,7 +129,6 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.5rem 1.5rem;
-		margin-bottom: 0.25rem;
 		padding-bottom: 0.85rem;
 		border-bottom: 1px solid var(--color-border);
 	}
@@ -141,22 +147,13 @@
 	}
 
 	.tools-list {
-		display: grid;
-		gap: 0.9rem;
-		margin-top: 1.25rem;
+		display: flex;
+		flex-direction: column;
 	}
 
 	.tool-entry {
-		padding: 1.25rem 1.35rem;
-		background: var(--color-surface);
-		border: 1px solid var(--color-border-subtle);
-		border-left: 2px solid var(--color-border-strong);
-		border-radius: var(--radius-md);
-		transition: border-color 0.15s ease;
-	}
-
-	.tool-entry:hover {
-		border-color: var(--color-border-hover);
+		padding: 1.5rem 0;
+		border-bottom: 1px solid var(--color-border-subtle);
 	}
 
 	.tool-header {
@@ -179,7 +176,7 @@
 	h3 a {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.55rem;
 		color: inherit;
 		transition: color 0.15s ease;
 	}
@@ -248,7 +245,7 @@
 
 	@media (max-width: 640px) {
 		.tool-entry {
-			padding: 1.3rem 0;
+			padding: 1.35rem 0;
 		}
 
 		.tool-header {
