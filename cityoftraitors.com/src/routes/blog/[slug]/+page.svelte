@@ -416,7 +416,7 @@
 		margin: 2.25rem auto;
 		border-radius: var(--radius-md);
 		border: 1px solid var(--color-border);
-		box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 		cursor: zoom-in;
 	}
 
@@ -428,9 +428,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1.5rem;
-		background: rgba(6, 6, 8, 0.9);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		background: rgba(6, 6, 8, 0.92);
 	}
 
 	.lightbox-close {
@@ -473,7 +471,7 @@
 		height: auto;
 		border-radius: var(--radius-md);
 		border: 1px solid var(--color-border-strong);
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 	}
 
 	.lightbox-figure figcaption {

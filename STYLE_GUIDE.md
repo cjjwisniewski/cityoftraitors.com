@@ -35,7 +35,7 @@ Defined in `cityoftraitors.com/src/app.css`:
 | `--color-border-subtle` | `rgba(255, 255, 255, 0.07)` | Resting card borders and section rules |
 
 ### Background Pattern
-The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exodus* nested-diamond lattice in `body::before` (`z-index: 0`, with `.app-container` at `z-index: 1`) masked with a radial vignette.
+The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exodus* nested-diamond lattice in `body::before` (`z-index: 0`, with `.app-container` at `z-index: 1`) masked with a radial vignette. This `64px` diamond lattice is the shared suite through-line across `cityoftraitors.com` (burnished gold with ivory center point), **Seeker** (dot-free Esper cobalt/azure), and **Lattice** (dot-free Mycosynth teal).
 
 ---
 
@@ -69,7 +69,7 @@ The `body` background pairs deep obsidian (`#0b0b0d`) with a `64px x 64px` *Exod
 ## 5. Components & Motifs
 
 - **Brand Crest & Favicon (Nested Diamond Motif)**: Both the header `.brand-crest` and `favicon.svg` use the signature nested burnished-gold diamond emblem (`#16161b` fill, `#c9a66b` outer/inner strokes, and a `#f2ece1` ivory center point). This diamond geometry is echoed in the footer divider ornament.
-- **Sticky Header**: Frosted obsidian (`rgba(11, 11, 13, 0.78)` + `backdrop-filter: blur(16px)`), `1px` gold hairline bottom border, and flat underlined active nav links.
+- **Sticky Header**: Solid elevated obsidian (`--color-bg-elevated`, `#121216`) with a `1px` gold hairline bottom border and flat underlined active nav links — no `backdrop-filter` glassmorphism blur, matching Seeker and Lattice.
 - **Hero Showcase**: Uses `/assets/city_of_traitors.webp` behind a bottom-up editorial vignette, framed by a clean inset hairline border (`.hero-frame`), with bottom-left typography so the artwork breathes.
 - **Buttons**:
   - `.btn-primary`: Solid `--color-accent` background with `#110f0b` dark ink text (no drop-shadow glow).

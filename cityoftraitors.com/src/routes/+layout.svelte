@@ -1,7 +1,8 @@
 <script>
-	import { setContext, tick } from 'svelte';
+	import { setContext } from 'svelte';
 	import { page } from '$app/stores';
 	import favicon from '$lib/assets/favicon.svg';
+	import DiscordInviteModal from '$lib/components/DiscordInviteModal.svelte';
 	import { DISCORD_INVITE_URL, SEEKER_URL } from '$lib/constants.js';
 	import '@fontsource-variable/inter';
 	import '@fontsource-variable/jetbrains-mono';
@@ -10,26 +11,19 @@
 	import '../app.css';
 
 	let showDiscordModal = false;
-	/** @type {HTMLDivElement | null} */
-	let discordModalEl = null;
 	/** @type {HTMLElement | null} */
 	let lastFocusedEl = null;
 
 	$: pathname = $page.url.pathname;
 
 	/** @param {MouseEvent} event */
-	async function openDiscordModal(event) {
+	function openDiscordModal(event) {
 		event.preventDefault();
 		lastFocusedEl = /** @type {HTMLElement | null} */ (
 			event.currentTarget instanceof HTMLElement ? event.currentTarget : document.activeElement
 		);
 		showDiscordModal = true;
 		document.body.style.overflow = 'hidden';
-		await tick();
-		const primaryBtn = discordModalEl?.querySelector('a[href], button');
-		if (primaryBtn instanceof HTMLElement) {
-			primaryBtn.focus();
-		}
 	}
 
 	function closeDiscordModal() {
@@ -40,33 +34,7 @@
 	}
 
 	setContext('openDiscordModal', openDiscordModal);
-
-	/** @param {KeyboardEvent} event */
-	function handleWindowKeydown(event) {
-		if (!showDiscordModal) return;
-		if (event.key === 'Escape') {
-			closeDiscordModal();
-			return;
-		}
-		if (event.key === 'Tab' && discordModalEl) {
-			const focusables = Array.from(
-				discordModalEl.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-			).filter((el) => el instanceof HTMLElement);
-			if (focusables.length === 0) return;
-			const first = focusables[0];
-			const last = focusables[focusables.length - 1];
-			if (event.shiftKey && document.activeElement === first) {
-				event.preventDefault();
-				last.focus();
-			} else if (!event.shiftKey && document.activeElement === last) {
-				event.preventDefault();
-				first.focus();
-			}
-		}
-	}
 </script>
-
-<svelte:window on:keydown={handleWindowKeydown} />
 
 <svelte:head>
 	<link rel="icon" type="image/svg+xml" href={favicon} />
@@ -167,51 +135,11 @@
 	</footer>
 </div>
 
-{#if showDiscordModal}
-	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
-	<div
-		bind:this={discordModalEl}
-		class="modal-backdrop"
-		role="dialog"
-		aria-modal="true"
-		aria-labelledby="cot-discord-title"
-		tabindex="-1"
-		on:click={(e) => {
-			if (e.target === e.currentTarget) closeDiscordModal();
-		}}
-	>
-		<div class="modal-card">
-			<button
-				type="button"
-				class="modal-close"
-				aria-label="Close dialog"
-				on:click={closeDiscordModal}
-			>
-				&times;
-			</button>
-			<h2 id="cot-discord-title">Join the City of Traitors Discord</h2>
-			<p class="modal-body">
-				This link is a <strong>temporary invite</strong> to the City of Traitors Discord server.
-				Once you arrive, please <strong>select a role</strong> in the server so your membership
-				sticks permanently.
-			</p>
-			<div class="modal-actions">
-				<button type="button" class="modal-btn modal-btn-secondary" on:click={closeDiscordModal}>
-					Cancel
-				</button>
-				<a
-					href={DISCORD_INVITE_URL}
-					class="modal-btn modal-btn-primary"
-					target="_blank"
-					rel="noopener noreferrer"
-					on:click={closeDiscordModal}
-				>
-					Continue to Discord
-				</a>
-			</div>
-		</div>
-	</div>
-{/if}
+<DiscordInviteModal
+	open={showDiscordModal}
+	inviteUrl={DISCORD_INVITE_URL}
+	onClose={closeDiscordModal}
+/>
 
 <style>
 	.app-container {
@@ -224,9 +152,7 @@
 		position: sticky;
 		top: 0;
 		z-index: 100;
-		background: rgba(11, 11, 13, 0.78);
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
+		background: var(--color-bg-elevated);
 		border-bottom: 1px solid var(--color-border);
 	}
 
@@ -382,119 +308,6 @@
 		color: var(--color-accent-bright);
 	}
 
-	.modal-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: 300;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1.25rem;
-		background: rgba(6, 6, 8, 0.8);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-	}
-
-	.modal-card {
-		position: relative;
-		width: 100%;
-		max-width: 460px;
-		padding: 1.85rem;
-		border-radius: var(--radius-md);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border-strong);
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.modal-close {
-		position: absolute;
-		top: 0.85rem;
-		right: 0.85rem;
-		width: 36px;
-		height: 36px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		background: transparent;
-		border: 1px solid transparent;
-		border-radius: var(--radius-sm);
-		color: var(--color-text-muted);
-		font-size: 1.35rem;
-		line-height: 1;
-		cursor: pointer;
-		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-	}
-
-	.modal-close:hover {
-		color: var(--color-primary);
-		background: rgba(255, 255, 255, 0.05);
-		border-color: var(--color-border);
-	}
-
-	.modal-card h2 {
-		margin: 0;
-		font-size: 1.55rem;
-		color: var(--color-primary);
-	}
-
-	.modal-body {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-size: 0.96rem;
-		line-height: 1.65;
-		color: var(--color-text);
-	}
-
-	.modal-body strong {
-		color: var(--color-primary);
-	}
-
-	.modal-actions {
-		display: flex;
-		justify-content: flex-end;
-		gap: 0.75rem;
-		margin-top: 0.5rem;
-	}
-
-	.modal-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.65rem 1.2rem;
-		border-radius: var(--radius-sm);
-		font-family: var(--font-sans);
-		font-size: 0.9rem;
-		font-weight: 600;
-		cursor: pointer;
-		transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-	}
-
-	.modal-btn-primary {
-		background: var(--color-accent);
-		color: #110f0b;
-		border: 1px solid var(--color-accent);
-	}
-
-	.modal-btn-primary:hover {
-		background: var(--color-accent-bright);
-		border-color: var(--color-accent-bright);
-		color: #110f0b;
-	}
-
-	.modal-btn-secondary {
-		background: rgba(18, 18, 22, 0.78);
-		color: var(--color-primary);
-		border: 1px solid var(--color-border-strong);
-	}
-
-	.modal-btn-secondary:hover {
-		background: var(--color-surface-hover);
-		border-color: var(--color-accent);
-	}
-
 	.disclaimer {
 		font-family: var(--font-sans);
 		font-size: 0.72rem;
@@ -529,19 +342,6 @@
 			display: inline-flex;
 			align-items: center;
 			padding: 0 0.25rem;
-		}
-
-		.modal-card {
-			padding: 1.4rem;
-		}
-
-		.modal-actions {
-			flex-direction: column-reverse;
-		}
-
-		.modal-btn {
-			width: 100%;
-			min-height: 44px;
 		}
 
 		main {
