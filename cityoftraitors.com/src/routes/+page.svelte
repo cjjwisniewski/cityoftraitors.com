@@ -70,7 +70,6 @@
 
 <section class="hero">
 	<div class="hero-backdrop" aria-hidden="true"></div>
-	<div class="hero-frame" aria-hidden="true"></div>
 
 	<div class="hero-content">
 		<h1>City of Traitors</h1>
@@ -182,14 +181,6 @@
 		filter: saturate(0.95) contrast(1.05);
 	}
 
-	.hero-frame {
-		position: absolute;
-		inset: 10px;
-		border: 1px solid rgba(201, 166, 107, 0.2);
-		border-radius: var(--radius-sm);
-		pointer-events: none;
-	}
-
 	.hero-content {
 		position: relative;
 		z-index: 1;
@@ -200,7 +191,7 @@
 	h1 {
 		font-size: clamp(2.5rem, 5.5vw, 3.85rem);
 		margin-bottom: 0.7rem;
-		color: var(--color-primary);
+		color: #f2ece1;
 		text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
 	}
 
@@ -208,7 +199,7 @@
 		font-family: var(--font-serif);
 		font-size: clamp(1.08rem, 2vw, 1.24rem);
 		line-height: 1.55;
-		color: #e0d9cc;
+		color: rgba(242, 236, 225, 0.88);
 		margin: 0 0 1.6rem;
 		max-width: 500px;
 		text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
@@ -236,7 +227,7 @@
 
 	.btn-primary {
 		background: var(--color-accent);
-		color: #110f0b;
+		color: var(--color-text-on-accent);
 		border: 1px solid var(--color-accent);
 		font-weight: 600;
 	}
@@ -244,7 +235,7 @@
 	.btn-primary:hover {
 		background: var(--color-accent-bright);
 		border-color: var(--color-accent-bright);
-		color: #110f0b;
+		color: var(--color-text-on-accent);
 	}
 
 	.chronicles {

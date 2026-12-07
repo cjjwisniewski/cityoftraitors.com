@@ -373,10 +373,10 @@
 		border-left: 3px solid var(--color-accent);
 		margin: 2rem 0;
 		padding: 1rem 1.5rem;
-		background: rgba(201, 166, 107, 0.05);
+		background: var(--color-quote-bg);
 		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 		font-style: italic;
-		color: #cfc7b8;
+		color: var(--color-text-secondary);
 	}
 
 	.content :global(blockquote p:last-child) {
@@ -384,17 +384,17 @@
 	}
 
 	.content :global(code) {
-		background: rgba(255, 255, 255, 0.06);
+		background: var(--color-code-bg);
 		border: 1px solid var(--color-border-subtle);
 		padding: 0.15rem 0.4rem;
-		border-radius: 4px;
+		border-radius: var(--radius-xs);
 		font-family: var(--font-mono);
 		font-size: 0.85em;
 		color: var(--color-primary);
 	}
 
 	.content :global(pre) {
-		background: #0d0d10;
+		background: var(--color-bg-secondary);
 		padding: 1.25rem 1.5rem;
 		border-radius: var(--radius-md);
 		overflow-x: auto;
@@ -437,9 +437,9 @@
 		right: 1rem;
 		width: 42px;
 		height: 42px;
-		border-radius: 50%;
+		border-radius: var(--radius-sm);
 		border: 1px solid var(--color-border-strong);
-		background: rgba(22, 22, 27, 0.92);
+		background: var(--color-bg-elevated);
 		color: var(--color-primary);
 		font-size: 1.6rem;
 		line-height: 1;

@@ -3,7 +3,8 @@
 	import { page } from '$app/stores';
 	import favicon from '$lib/assets/favicon.svg';
 	import DiscordInviteModal from '$lib/components/DiscordInviteModal.svelte';
-	import { DISCORD_INVITE_URL, SEEKER_URL } from '$lib/constants.js';
+	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+	import { DISCORD_INVITE_URL, LATTICE_URL, SEEKER_URL } from '$lib/constants.js';
 	import '@fontsource-variable/inter';
 	import '@fontsource-variable/jetbrains-mono';
 	import '@fontsource-variable/newsreader/opsz.css';
@@ -51,7 +52,7 @@
 					<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path
 							d="M16 3L28 16L16 29L4 16L16 3Z"
-							fill="#16161b"
+							fill="var(--color-bg-elevated)"
 							stroke="currentColor"
 							stroke-width="1.5"
 						/>
@@ -61,7 +62,7 @@
 							stroke-opacity="0.55"
 							stroke-width="1.1"
 						/>
-						<circle cx="16" cy="16" r="1.75" fill="#f2ece1" />
+						<circle cx="16" cy="16" r="1.75" fill="var(--color-primary)" />
 					</svg>
 				</span>
 				<span class="brand-text">City of Traitors</span>
@@ -91,6 +92,7 @@
 				>
 					<span>Discord</span>
 				</a>
+				<ThemeToggle />
 			</nav>
 		</div>
 	</header>
@@ -101,18 +103,13 @@
 
 	<footer class="site-footer">
 		<div class="footer-content">
-			<div class="footer-ornament" aria-hidden="true">
-				<span class="line"></span>
-				<span class="diamond"></span>
-				<span class="line"></span>
-			</div>
 			<div class="footer-meta">
 				<span class="copyright">&copy; {new Date().getFullYear()} City of Traitors</span>
 				<span class="footer-sep" aria-hidden="true">&middot;</span>
 				<span class="footer-links">
 					<a href={SEEKER_URL} target="_blank" rel="noopener noreferrer">Seeker</a>
 					<span aria-hidden="true">&middot;</span>
-					<a href="/#tools" title="Lattice — currently under development">Lattice</a>
+					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">Lattice</a>
 					<span aria-hidden="true">&middot;</span>
 					<a
 						href={DISCORD_INVITE_URL}
@@ -153,13 +150,15 @@
 		top: 0;
 		z-index: 100;
 		background: var(--color-bg-elevated);
+		border-top: 2px solid var(--color-accent);
 		border-bottom: 1px solid var(--color-border);
 	}
 
 	.header-content {
 		max-width: var(--max-width);
+		min-height: var(--nav-height);
 		margin: 0 auto;
-		padding: 0.9rem 1.5rem;
+		padding: 0.65rem 1.5rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -241,37 +240,15 @@
 
 	.site-footer {
 		margin-top: auto;
-		padding: 1.5rem 1.5rem 1.85rem;
+		padding: 1.25rem 1.5rem 1.5rem;
+		background: var(--color-bg-elevated);
+		border-top: 1px solid var(--color-border);
 	}
 
 	.footer-content {
 		max-width: var(--max-width);
 		margin: 0 auto;
 		text-align: center;
-	}
-
-	.footer-ornament {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 1rem;
-		margin-bottom: 1rem;
-	}
-
-	.footer-ornament .line {
-		height: 1px;
-		width: 100%;
-		max-width: 180px;
-		background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
-	}
-
-	.footer-ornament .diamond {
-		width: 7px;
-		height: 7px;
-		transform: rotate(45deg);
-		border: 1px solid var(--color-accent);
-		background: var(--color-bg);
-		flex-shrink: 0;
 	}
 
 	.footer-meta {

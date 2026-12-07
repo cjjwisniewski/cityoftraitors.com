@@ -61,13 +61,13 @@
 		padding: 0.65rem 1.25rem;
 		border-radius: var(--radius-sm);
 		background: var(--color-accent);
-		color: #110f0b;
+		color: var(--color-text-on-accent);
 		font-weight: 600;
 		font-size: 0.9rem;
 	}
 
 	.home-link:hover {
 		background: var(--color-accent-bright);
-		color: #110f0b;
+		color: var(--color-text-on-accent);
 	}
 </style>

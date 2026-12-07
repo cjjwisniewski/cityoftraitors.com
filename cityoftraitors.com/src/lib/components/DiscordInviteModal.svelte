@@ -186,14 +186,14 @@
 
 	.modal-btn-primary {
 		background: var(--color-accent);
-		color: #110f0b;
+		color: var(--color-text-on-accent);
 		border: 1px solid var(--color-accent);
 	}
 
 	.modal-btn-primary:hover {
 		background: var(--color-accent-bright);
 		border-color: var(--color-accent-bright);
-		color: #110f0b;
+		color: var(--color-text-on-accent);
 	}
 
 	.modal-btn-secondary {

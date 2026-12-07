@@ -1,6 +1,6 @@
 <script>
 	import { getContext } from 'svelte';
-	import { DISCORD_INVITE_URL, SEEKER_URL, SEEKER_DEMO_URL } from '$lib/constants.js';
+	import { DISCORD_INVITE_URL, LATTICE_URL, SEEKER_URL, SEEKER_DEMO_URL } from '$lib/constants.js';
 
 	export let id = 'tools';
 
@@ -41,8 +41,14 @@
 
 		<article class="tool-entry">
 			<div class="tool-header">
-				<h3>Lattice</h3>
-				<span class="tool-status">In Development</span>
+				<h3>
+					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">Lattice</a>
+				</h3>
+				<div class="tool-links">
+					<a href={LATTICE_URL} target="_blank" rel="noopener noreferrer">
+						lattice.cityoftraitors.com &#8599;
+					</a>
+				</div>
 			</div>
 			<p class="tool-description">
 				A match and testing tracker for Premodern and Legacy to weigh your results against the field
@@ -146,16 +152,6 @@
 
 	.tool-links .dot {
 		color: var(--color-secondary);
-	}
-
-	.tool-status {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.03em;
-		color: var(--color-text-muted);
-		padding: 0.18rem 0.5rem;
-		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-sm);
 	}
 
 	.tool-description {
