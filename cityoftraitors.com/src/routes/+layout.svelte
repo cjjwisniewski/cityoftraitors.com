@@ -410,25 +410,39 @@
 
 	@media (max-width: 640px) {
 		.header-content {
-			padding: 0.65rem 1rem;
-			flex-wrap: wrap;
-			gap: 0.5rem 0.75rem;
+			padding: 0.45rem 0.85rem;
+			flex-wrap: nowrap;
+			gap: 0.5rem;
+		}
+
+		.brand {
+			gap: 0.45rem;
+			min-width: 0;
+			flex-shrink: 1;
+		}
+
+		.brand-crest {
+			width: 22px;
+			height: 22px;
 		}
 
 		.brand-text {
-			font-size: 1.35rem;
+			font-size: 1.12rem;
+			white-space: nowrap;
 		}
 
 		nav {
-			gap: 0.85rem;
+			gap: 0.65rem;
 			margin-left: auto;
+			flex-shrink: 0;
 		}
 
 		nav a,
 		nav .nav-action {
-			min-height: 44px;
-			padding: 0.5rem 0;
-			font-size: 0.85rem;
+			min-height: 40px;
+			padding: 0.35rem 0;
+			font-size: 0.8rem;
+			white-space: nowrap;
 		}
 
 		.site-footer {
@@ -456,6 +470,26 @@
 
 		main {
 			padding: 1.5rem 1rem 3rem;
+		}
+	}
+
+	@media (max-width: 390px) {
+		.header-content {
+			padding: 0.45rem 0.65rem;
+			gap: 0.35rem;
+		}
+
+		.brand-text {
+			font-size: 1rem;
+		}
+
+		nav {
+			gap: 0.48rem;
+		}
+
+		nav a,
+		nav .nav-action {
+			font-size: 0.75rem;
 		}
 	}
 </style>
