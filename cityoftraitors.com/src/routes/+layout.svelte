@@ -129,13 +129,14 @@
 				</span>
 			</div>
 			<p class="disclaimer">
-				Artwork: <em>City of Traitors</em> by Kev Walker &middot; Unofficial Fan Content under the
+				Artwork: <em>City of Traitors</em> by Kev Walker. City of Traitors is unofficial Fan Content
+				permitted under the
 				<a
 					href="https://company.wizards.com/en/legal/fancontentpolicy"
 					target="_blank"
 					rel="noopener noreferrer">Fan Content Policy</a
-				>
-				(&copy;Wizards of the Coast LLC).
+				>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards
+				of the Coast. &copy;Wizards of the Coast LLC.
 			</p>
 		</div>
 	</footer>
@@ -296,8 +297,8 @@
 
 	.disclaimer {
 		font-family: var(--font-sans);
-		font-size: 0.72rem;
-		line-height: 1.45;
+		font-size: 0.6875rem;
+		line-height: 1.4;
 		margin: 0.45rem auto 0;
 		color: var(--color-text-muted);
 		opacity: 0.78;
