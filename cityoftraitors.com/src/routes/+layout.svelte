@@ -105,45 +105,44 @@
 	</main>
 
 	<footer class="site-footer">
-		<div class="footer-content">
-			<div class="footer-suite" aria-label="City of Traitors suite">
-				<a href="/" class="suite-item current" aria-current="page">
-					<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-						<path d="M16 3L28 16L16 29L4 16L16 3Z" stroke="currentColor" stroke-width="2" />
-						<path d="M16 9L22 16L16 23L10 16L16 9Z" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4" />
-						<circle cx="16" cy="16" r="1.75" fill="currentColor" />
-					</svg>
-					<span>City of Traitors</span>
-				</a>
-				<span class="suite-sep" aria-hidden="true">/</span>
-				<a href={SEEKER_URL} class="suite-item" target="_blank" rel="noopener noreferrer">
-					<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-						<path d="M 58 89.2 A 42 42 0 1 0 42 89.2" stroke="currentColor" stroke-width="4.5" />
-						<circle cx="50" cy="48" r="26.5" stroke="currentColor" stroke-width="5.5" />
-						<line x1="50" y1="74.5" x2="50" y2="92.5" stroke="currentColor" stroke-width="7" />
-						<path
-							fill="currentColor"
-							fill-rule="evenodd"
-							d="M 50 26.5 Q 55.5 42.5 71.5 48 Q 55.5 53.5 50 69.5 Q 44.5 53.5 28.5 48 Q 44.5 42.5 50 26.5 Z M 50 38.5 Q 53.2 44.8 59.5 48 Q 53.2 51.2 50 57.5 Q 46.8 51.2 40.5 48 Q 46.8 44.8 50 38.5 Z"
-						/>
-					</svg>
-					<span>Seeker</span>
-				</a>
-				<span class="suite-sep" aria-hidden="true">/</span>
-				<a href={LATTICE_URL} class="suite-item" target="_blank" rel="noopener noreferrer">
-					<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-						<polygon points="50,9 91,50 50,91 9,50" stroke="currentColor" stroke-width="6.5" stroke-linejoin="miter" />
-						<line x1="29.5" y1="29.5" x2="41.5" y2="41.5" stroke="currentColor" stroke-width="5" />
-						<line x1="58.5" y1="58.5" x2="70.5" y2="70.5" stroke="currentColor" stroke-width="5" />
-						<line x1="70.5" y1="29.5" x2="58.5" y2="41.5" stroke="currentColor" stroke-width="5" />
-						<line x1="41.5" y1="58.5" x2="29.5" y2="70.5" stroke="currentColor" stroke-width="5" />
-						<path fill="currentColor" fill-rule="evenodd" d="M 50 33 L 67 50 L 50 67 L 33 50 Z M 50 42 L 58 50 L 50 58 L 42 50 Z" />
-					</svg>
-					<span>Lattice</span>
-				</a>
-			</div>
-			<div class="footer-meta">
-				<span class="copyright">&copy; {new Date().getFullYear()} City of Traitors</span>
+		<div class="footer-inner">
+			<div class="footer-left">
+				<div class="footer-suite" aria-label="City of Traitors suite">
+					<a href="/" class="suite-item current" aria-current="page">
+						<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+							<path d="M16 3L28 16L16 29L4 16L16 3Z" stroke="currentColor" stroke-width="2" />
+							<path d="M16 9L22 16L16 23L10 16L16 9Z" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4" />
+							<circle cx="16" cy="16" r="1.75" fill="currentColor" />
+						</svg>
+						<span>City of Traitors</span>
+					</a>
+					<span class="suite-sep" aria-hidden="true">/</span>
+					<a href={SEEKER_URL} class="suite-item" target="_blank" rel="noopener noreferrer">
+						<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+							<path d="M 58 89.2 A 42 42 0 1 0 42 89.2" stroke="currentColor" stroke-width="4.5" />
+							<circle cx="50" cy="48" r="26.5" stroke="currentColor" stroke-width="5.5" />
+							<line x1="50" y1="74.5" x2="50" y2="92.5" stroke="currentColor" stroke-width="7" />
+							<path
+								fill="currentColor"
+								fill-rule="evenodd"
+								d="M 50 26.5 Q 55.5 42.5 71.5 48 Q 55.5 53.5 50 69.5 Q 44.5 53.5 28.5 48 Q 44.5 42.5 50 26.5 Z M 50 38.5 Q 53.2 44.8 59.5 48 Q 53.2 51.2 50 57.5 Q 46.8 51.2 40.5 48 Q 46.8 44.8 50 38.5 Z"
+							/>
+						</svg>
+						<span>Seeker</span>
+					</a>
+					<span class="suite-sep" aria-hidden="true">/</span>
+					<a href={LATTICE_URL} class="suite-item" target="_blank" rel="noopener noreferrer">
+						<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+							<polygon points="50,9 91,50 50,91 9,50" stroke="currentColor" stroke-width="6.5" stroke-linejoin="miter" />
+							<line x1="29.5" y1="29.5" x2="41.5" y2="41.5" stroke="currentColor" stroke-width="5" />
+							<line x1="58.5" y1="58.5" x2="70.5" y2="70.5" stroke="currentColor" stroke-width="5" />
+							<line x1="70.5" y1="29.5" x2="58.5" y2="41.5" stroke="currentColor" stroke-width="5" />
+							<line x1="41.5" y1="58.5" x2="29.5" y2="70.5" stroke="currentColor" stroke-width="5" />
+							<path fill="currentColor" fill-rule="evenodd" d="M 50 33 L 67 50 L 50 67 L 33 50 Z M 50 42 L 58 50 L 50 58 L 42 50 Z" />
+						</svg>
+						<span>Lattice</span>
+					</a>
+				</div>
 				<span class="footer-sep" aria-hidden="true">&middot;</span>
 				<span class="footer-links">
 					<a
@@ -158,17 +157,18 @@
 					<a href="https://pittimps.com" target="_blank" rel="noopener noreferrer">Pitt Imps</a>
 				</span>
 			</div>
-			<p class="disclaimer">
-				Artwork: <em>City of Traitors</em> by Kev Walker. City of Traitors is unofficial Fan Content
-				permitted under the
-				<a
-					href="https://company.wizards.com/en/legal/fancontentpolicy"
-					target="_blank"
-					rel="noopener noreferrer">Fan Content Policy</a
-				>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards
-				of the Coast. &copy;Wizards of the Coast LLC.
-			</p>
+			<span class="copyright">&copy; {new Date().getFullYear()} City of Traitors</span>
 		</div>
+		<p class="disclaimer">
+			Artwork: <em>City of Traitors</em> by Kev Walker. City of Traitors is unofficial Fan Content
+			permitted under the
+			<a
+				href="https://company.wizards.com/en/legal/fancontentpolicy"
+				target="_blank"
+				rel="noopener noreferrer">Fan Content Policy</a
+			>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards
+			of the Coast. &copy;Wizards of the Coast LLC.
+		</p>
 	</footer>
 </div>
 
@@ -289,24 +289,36 @@
 
 	.site-footer {
 		margin-top: auto;
-		padding: 1.25rem 1.5rem 1.5rem;
+		padding: 0.85rem 1.25rem;
 		background: var(--color-bg-elevated);
 		border-top: 1px solid var(--color-border);
 	}
 
-	.footer-content {
+	.footer-inner {
 		max-width: var(--max-width);
 		margin: 0 auto;
-		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 0.75rem;
+		flex-wrap: wrap;
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		color: var(--color-text-muted);
+	}
+
+	.footer-left {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.6rem;
 	}
 
 	.footer-suite {
 		display: inline-flex;
-		justify-content: center;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 0.45rem 0.65rem;
-		margin-bottom: 0.55rem;
+		gap: 0.4rem 0.55rem;
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		letter-spacing: 0.02em;
@@ -328,6 +340,7 @@
 
 	.suite-item.current {
 		color: var(--color-primary);
+		font-weight: 600;
 	}
 
 	.suite-item.current svg {
@@ -342,45 +355,44 @@
 		color: var(--color-border-hover);
 	}
 
-	.footer-meta {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 0.35rem 0.55rem;
-		font-family: var(--font-sans);
-		font-size: 0.82rem;
-		color: var(--color-text-muted);
+	.footer-sep {
+		opacity: 0.5;
 	}
 
 	.copyright {
-		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
 		color: var(--color-text-muted);
 	}
 
 	.footer-links {
 		display: inline-flex;
-		justify-content: center;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0.45rem;
 	}
 
 	.footer-links a {
-		color: var(--color-text-muted);
-		text-decoration: none;
-		transition: color 0.2s ease;
+		color: var(--color-text-secondary);
+		text-decoration: underline;
+		text-decoration-color: var(--color-border-hover);
+		text-underline-offset: 2px;
+		transition:
+			color 0.2s ease,
+			text-decoration-color 0.2s ease;
 	}
 
 	.footer-links a:hover {
 		color: var(--color-accent-bright);
+		text-decoration-color: var(--color-accent-bright);
 	}
 
 	.disclaimer {
+		max-width: var(--max-width);
 		font-family: var(--font-sans);
-		font-size: 0.72rem;
-		line-height: 1.45;
-		margin: 0.5rem auto 0;
+		font-size: 0.7rem;
+		line-height: 1.4;
+		margin: 0.45rem auto 0;
 		color: var(--color-text-muted);
 	}
 
@@ -419,11 +431,27 @@
 			font-size: 0.85rem;
 		}
 
-		.footer-links a {
-			min-height: 44px;
-			display: inline-flex;
-			align-items: center;
-			padding: 0 0.25rem;
+		.site-footer {
+			padding: 0.65rem 1rem;
+		}
+
+		.footer-inner {
+			justify-content: center;
+			text-align: center;
+			gap: 0.3rem 0.6rem;
+		}
+
+		.footer-left,
+		.footer-suite {
+			justify-content: center;
+			font-size: 0.72rem;
+		}
+
+		.disclaimer {
+			text-align: center;
+			font-size: 0.65rem;
+			line-height: 1.35;
+			margin-top: 0.35rem;
 		}
 
 		main {
