@@ -1,0 +1,118 @@
+.legal-page {
+	max-width: var(--prose-width);
+	margin: 0 auto;
+	padding-top: 0.5rem;
+}
+
+.legal-header {
+	margin-bottom: 2rem;
+	padding-bottom: 1.25rem;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.legal-eyebrow {
+	margin: 0 0 0.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.legal-header h1 {
+	margin: 0 0 0.65rem;
+	font-size: clamp(2rem, 4.2vw, 2.75rem);
+}
+
+.legal-meta {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--color-text-muted);
+}
+
+.legal-prose {
+	font-family: var(--font-serif);
+	font-size: 1.08rem;
+	line-height: 1.75;
+	color: var(--color-text);
+}
+
+.legal-prose section {
+	margin-bottom: 2rem;
+}
+
+.legal-prose h2 {
+	margin: 0 0 0.7rem;
+	font-family: var(--font-sans);
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--color-primary);
+}
+
+.legal-prose p {
+	margin: 0 0 1rem;
+}
+
+.legal-prose p:last-child {
+	margin-bottom: 0;
+}
+
+.legal-prose ul {
+	margin: 0 0 1rem;
+	padding-left: 1.35rem;
+}
+
+.legal-prose li {
+	margin-bottom: 0.5rem;
+}
+
+.legal-prose li:last-child {
+	margin-bottom: 0;
+}
+
+.legal-prose code {
+	font-family: var(--font-mono);
+	font-size: 0.86em;
+	padding: 0.1rem 0.32rem;
+	background: var(--color-code-bg);
+	border-radius: var(--radius-xs);
+}
+
+.legal-prose a {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-decoration-color: var(--color-border-strong);
+	text-underline-offset: 3px;
+}
+
+.legal-prose a:hover {
+	color: var(--color-accent-bright);
+	text-decoration-color: var(--color-accent-bright);
+}
+
+.legal-footer-nav {
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--color-border);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	font-family: var(--font-sans);
+	font-size: 0.88rem;
+}
+
+.legal-footer-nav a {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-decoration-color: var(--color-border-strong);
+	text-underline-offset: 3px;
+}
+
+.legal-footer-nav a:hover {
+	color: var(--color-accent-bright);
+	text-decoration-color: var(--color-accent-bright);
+}

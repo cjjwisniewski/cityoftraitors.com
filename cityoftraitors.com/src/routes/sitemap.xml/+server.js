@@ -36,7 +36,9 @@ export const GET = async () => {
 
 	const staticRoutes = [
 		{ loc: `${SITE_URL}/`, lastmod: latestPostDate, priority: '1.0' },
-		{ loc: `${SITE_URL}/about/`, lastmod: buildDate, priority: '0.7' }
+		{ loc: `${SITE_URL}/about/`, lastmod: buildDate, priority: '0.7' },
+		{ loc: `${SITE_URL}/privacy/`, lastmod: buildDate, priority: '0.3' },
+		{ loc: `${SITE_URL}/terms/`, lastmod: buildDate, priority: '0.3' }
 	];
 
 	const postRoutes = posts.map((post) => ({
