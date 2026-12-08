@@ -168,7 +168,8 @@
 				target="_blank"
 				rel="noopener noreferrer">Fan Content Policy</a
 			>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards
-			of the Coast. &copy;Wizards of the Coast LLC.
+			of the Coast. &copy;Wizards of the Coast LLC. &middot;
+			<a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a>
 		</p>
 	</footer>
 </div>
