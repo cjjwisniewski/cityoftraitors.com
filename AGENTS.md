@@ -16,6 +16,7 @@ This repository contains the SvelteKit static blog for **`https://cityoftraitors
   - Blog posts live in `cityoftraitors.com/src/lib/posts/*.md` with `title`, `date` (`YYYY-MM-DD`), `description`, and `author` frontmatter; author bios live in `cityoftraitors.com/src/lib/authors.js`.
   - Post images live in `cityoftraitors.com/static/assets/posts/<slug>/`.
 - **Style & Verification**: Follow `STYLE_GUIDE.md`. `npm run check` (`svelte-check`) and `npm run test` (`scripts/run-tests.mjs`) run as pre-deploy gates in GitHub Actions. Automated tests enforce `GITHUB_ACTIONS === 'true'` and are designed for CI-only execution (do not run unit tests locally).
+- **Local Runtime Environment**: `node` and `npm` are not installed locally on the host. Whenever `node` or `npm` commands are required, execute them inside a container (e.g., `docker run --rm -v "$PWD:/work" -w /work node:22-slim ...`).
 
 ## 3. Privacy & GDPR Compliance
 - **Self-Host Fonts & Assets**: Do not load fonts, icons, stylesheets, or scripts from third-party CDNs (e.g., `fonts.googleapis.com`, `fonts.gstatic.com`, `cdnjs.cloudflare.com`, `unpkg.com`, `jsdelivr.net`). Keep `Inter`, `JetBrains Mono`, and `Newsreader` self-hosted via `@fontsource-variable/*` and host post images locally under `static/assets/posts/`.
