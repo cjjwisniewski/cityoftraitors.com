@@ -400,6 +400,61 @@
 		font-size: 0.9rem;
 	}
 
+	.content :global(hr) {
+		border: none;
+		border-top: 1px solid var(--color-border);
+		margin: 2.25rem 0;
+	}
+
+	.content :global(table) {
+		display: block;
+		width: 100%;
+		overflow-x: auto;
+		border-collapse: collapse;
+		margin: 1.75rem 0 2rem;
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		line-height: 1.45;
+		font-variant-numeric: tabular-nums;
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.content :global(thead) {
+		background: var(--color-bg-secondary);
+	}
+
+	.content :global(th),
+	.content :global(td) {
+		padding: 0.6rem 0.85rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	.content :global(th) {
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-secondary);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.content :global(td) {
+		color: var(--color-text);
+	}
+
+	.content :global(tbody tr:last-child td) {
+		border-bottom: none;
+	}
+
+	.content :global(tbody tr:hover td) {
+		background: var(--color-surface-hover);
+	}
+
 	.content :global(img) {
 		max-width: 100%;
 		height: auto;

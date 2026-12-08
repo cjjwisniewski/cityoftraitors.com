@@ -81,6 +81,7 @@
 				>
 					Chronicles
 				</a>
+				<a href="/#tools">Tools</a>
 				<a
 					href="/about"
 					class:active={pathname.startsWith('/about')}

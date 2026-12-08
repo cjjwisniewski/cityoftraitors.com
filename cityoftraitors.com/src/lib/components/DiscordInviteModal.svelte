@@ -70,7 +70,19 @@
 		></button>
 		<div class="modal-card">
 			<button type="button" class="modal-close" aria-label="Close dialog" on:click={onClose}>
-				&times;
+				<svg
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.65"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M18 6 6 18M6 6l12 12" />
+				</svg>
 			</button>
 			<h2 id="cot-discord-title">Join the City of Traitors Discord</h2>
 			<p class="modal-body">
@@ -217,14 +229,14 @@
 	}
 
 	.modal-btn-secondary {
-		background: var(--color-bg-elevated);
+		background: var(--color-bg-secondary);
 		color: var(--color-primary);
-		border: 1px solid var(--color-border-strong);
+		border: 1px solid var(--color-border);
 	}
 
 	.modal-btn-secondary:hover {
 		background: var(--color-surface-hover);
-		border-color: var(--color-accent);
+		border-color: var(--color-border-hover);
 	}
 
 	@media (max-width: 640px) {
