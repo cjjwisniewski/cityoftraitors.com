@@ -37,7 +37,7 @@ export const GET = async () => {
 					...metadata,
 					tags: Array.isArray(metadata.tags) ? metadata.tags.map(String) : []
 				},
-				path: `/blog/${slug}`,
+				path: `/blog/${slug}/`,
 				readingTime: estimateReadingTime(raw)
 			};
 		})

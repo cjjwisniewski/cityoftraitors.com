@@ -53,19 +53,22 @@ function getInitialTheme() {
 	return 'system';
 }
 
-/** @param {'light' | 'dark' | 'system'} value */
-function applyTheme(value) {
+/** @param {'light' | 'dark' | 'system'} value
+ *  @param {boolean} persist */
+function applyTheme(value, persist = true) {
 	if (!browser) return;
-	try {
-		if (value === 'system') {
-			localStorage.removeItem(STORAGE_KEY);
-		} else {
-			localStorage.setItem(STORAGE_KEY, value);
+	if (persist) {
+		try {
+			if (value === 'system') {
+				localStorage.removeItem(STORAGE_KEY);
+			} else {
+				localStorage.setItem(STORAGE_KEY, value);
+			}
+		} catch {
+			/* ignore storage access errors */
 		}
-	} catch {
-		/* ignore storage access errors */
+		writeThemeCookie(value);
 	}
-	writeThemeCookie(value);
 
 	const resolved =
 		value === 'system'
@@ -74,16 +77,27 @@ function applyTheme(value) {
 				: 'light'
 			: value;
 	document.documentElement.setAttribute('data-theme', resolved);
+	const themeColorMeta = document.querySelector('meta[name="theme-color"]:not([media])');
+	if (themeColorMeta) {
+		themeColorMeta.setAttribute('content', resolved === 'dark' ? '#0b0e14' : '#f4f3ef');
+	}
 }
 
-const theme = writable(getInitialTheme());
+const initialTheme = getInitialTheme();
+const theme = writable(initialTheme);
 
 if (browser) {
-	theme.subscribe(applyTheme);
+	let initialized = false;
+	let currentTheme = initialTheme;
+	theme.subscribe((value) => {
+		currentTheme = value;
+		applyTheme(value, initialized);
+		initialized = true;
+	});
 	const mq = window.matchMedia('(prefers-color-scheme: dark)');
 	mq.addEventListener('change', () => {
-		if (getInitialTheme() === 'system') {
-			applyTheme('system');
+		if (currentTheme === 'system') {
+			applyTheme('system', false);
 		}
 	});
 }

@@ -1,5 +1,6 @@
 <script>
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
+	import { beforeNavigate } from '$app/navigation';
 	import { authors } from '$lib/authors.js';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
 	import { formatPostDate } from '$lib/utils/format.js';
@@ -9,6 +10,8 @@
 	let scrollProgress = 0;
 	let progressTop = 61;
 	let copiedLink = false;
+	/** @type {ReturnType<typeof setTimeout> | null} */
+	let copyTimer = null;
 	/** @type {{ src: string; alt: string } | null} */
 	let lightboxImage = null;
 	/** @type {HTMLElement | null} */
@@ -33,8 +36,10 @@
 		try {
 			await navigator.clipboard.writeText(canonicalUrl);
 			copiedLink = true;
-			setTimeout(() => {
+			if (copyTimer) clearTimeout(copyTimer);
+			copyTimer = setTimeout(() => {
 				copiedLink = false;
+				copyTimer = null;
 			}, 2000);
 		} catch {
 			// Fallback ignored if clipboard is unavailable
@@ -53,38 +58,64 @@
 
 	function closeLightbox() {
 		lightboxImage = null;
-		document.body.style.overflow = '';
+		if (typeof document !== 'undefined') {
+			document.body.style.overflow = '';
+		}
 		lastFocusedImage?.focus();
 		lastFocusedImage = null;
 	}
+
+	beforeNavigate(() => {
+		if (lightboxImage) {
+			closeLightbox();
+		} else if (typeof document !== 'undefined') {
+			document.body.style.overflow = '';
+		}
+	});
+
+	onDestroy(() => {
+		if (copyTimer) clearTimeout(copyTimer);
+		if (typeof document !== 'undefined') {
+			document.body.style.overflow = '';
+		}
+	});
 
 	onMount(() => {
 		updateScrollProgress();
 		if (!contentEl) return;
 
-		const imgs = Array.from(contentEl.querySelectorAll('img'));
-		const cleanups = imgs.map((img) => {
-			img.tabIndex = 0;
-			img.setAttribute('role', 'button');
-			img.setAttribute('aria-label', img.alt ? `Expand image: ${img.alt}` : 'Expand image');
-			const onClick = () => openLightboxForImage(img);
-			/** @param {KeyboardEvent} event */
-			const onKeydown = (event) => {
-				if (event.key === 'Enter' || event.key === ' ') {
-					event.preventDefault();
-					openLightboxForImage(img);
-				}
-			};
-			img.addEventListener('click', onClick);
-			img.addEventListener('keydown', onKeydown);
-			return () => {
-				img.removeEventListener('click', onClick);
-				img.removeEventListener('keydown', onKeydown);
-			};
-		});
+		const enhanceImages = () => {
+			if (!contentEl) return;
+			for (const img of contentEl.querySelectorAll('img')) {
+				img.tabIndex = 0;
+				img.setAttribute('role', 'button');
+				img.setAttribute('aria-label', img.alt ? `Expand image: ${img.alt}` : 'Expand image');
+			}
+		};
+		enhanceImages();
+
+		/** @param {MouseEvent} event */
+		const onClick = (event) => {
+			const target = event.target;
+			if (target instanceof HTMLImageElement) {
+				openLightboxForImage(target);
+			}
+		};
+		/** @param {KeyboardEvent} event */
+		const onKeydown = (event) => {
+			const target = event.target;
+			if (target instanceof HTMLImageElement && (event.key === 'Enter' || event.key === ' ')) {
+				event.preventDefault();
+				openLightboxForImage(target);
+			}
+		};
+
+		contentEl.addEventListener('click', onClick);
+		contentEl.addEventListener('keydown', onKeydown);
 
 		return () => {
-			for (const cleanup of cleanups) cleanup();
+			contentEl?.removeEventListener('click', onClick);
+			contentEl?.removeEventListener('keydown', onKeydown);
 		};
 	});
 	$: canonicalUrl = `https://cityoftraitors.com/blog/${data.slug}/`;
@@ -105,7 +136,7 @@
 			name: 'City of Traitors',
 			url: 'https://cityoftraitors.com/'
 		}
-	})}<\/script>`;
+	}).replace(/</g, '\\u003c')}<\/script>`;
 </script>
 
 <svelte:window on:scroll={updateScrollProgress} on:resize={updateScrollProgress} />

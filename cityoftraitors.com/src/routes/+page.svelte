@@ -37,12 +37,13 @@
 				image: 'https://cityoftraitors.com/assets/og-card.jpg'
 			}
 		]
-	})}<\/script>`;
+	}).replace(/</g, '\\u003c')}<\/script>`;
 </script>
 
 <svelte:head>
 	<title>City of Traitors</title>
 	<link rel="canonical" href="https://cityoftraitors.com/" />
+	<link rel="preload" as="image" href="/assets/city_of_traitors.webp" fetchpriority="high" />
 	<meta
 		name="description"
 		content="A Magic: The Gathering blog focusing on old-frame formats, Premodern, Legacy deck lists, and tournament reports."

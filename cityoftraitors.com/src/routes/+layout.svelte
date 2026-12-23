@@ -1,19 +1,19 @@
 <script>
-	import { setContext } from 'svelte';
+	import { onDestroy, setContext } from 'svelte';
+	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/stores';
 	import favicon from '$lib/assets/favicon.svg';
 	import DiscordInviteModal from '$lib/components/DiscordInviteModal.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { DISCORD_INVITE_URL, LATTICE_URL, SEEKER_URL } from '$lib/constants.js';
-	import '@fontsource/ibm-plex-sans/400.css';
-	import '@fontsource/ibm-plex-sans/500.css';
-	import '@fontsource/ibm-plex-sans/600.css';
-	import '@fontsource/ibm-plex-sans/700.css';
-	import '@fontsource/ibm-plex-mono/400.css';
-	import '@fontsource/ibm-plex-mono/500.css';
-	import '@fontsource/ibm-plex-mono/600.css';
-	import '@fontsource-variable/newsreader/opsz.css';
-	import '@fontsource-variable/newsreader/opsz-italic.css';
+	import '@fontsource/ibm-plex-sans/latin-400.css';
+	import '@fontsource/ibm-plex-sans/latin-500.css';
+	import '@fontsource/ibm-plex-sans/latin-600.css';
+	import '@fontsource/ibm-plex-sans/latin-700.css';
+	import '@fontsource/ibm-plex-mono/latin-400.css';
+	import '@fontsource/ibm-plex-mono/latin-600.css';
+	import '@fontsource-variable/newsreader/latin-opsz.css';
+	import '@fontsource-variable/newsreader/latin-opsz-italic.css';
 	import '../app.css';
 
 	let showDiscordModal = false;
@@ -34,10 +34,26 @@
 
 	function closeDiscordModal() {
 		showDiscordModal = false;
-		document.body.style.overflow = '';
+		if (typeof document !== 'undefined') {
+			document.body.style.overflow = '';
+		}
 		lastFocusedEl?.focus();
 		lastFocusedEl = null;
 	}
+
+	beforeNavigate(() => {
+		if (showDiscordModal) {
+			closeDiscordModal();
+		} else if (typeof document !== 'undefined') {
+			document.body.style.overflow = '';
+		}
+	});
+
+	onDestroy(() => {
+		if (typeof document !== 'undefined') {
+			document.body.style.overflow = '';
+		}
+	});
 
 	setContext('openDiscordModal', openDiscordModal);
 </script>
@@ -83,7 +99,7 @@
 				</a>
 				<a href="/#tools">Tools</a>
 				<a
-					href="/about"
+					href="/about/"
 					class:active={pathname.startsWith('/about')}
 					aria-current={pathname.startsWith('/about') ? 'page' : undefined}
 				>
@@ -109,7 +125,7 @@
 		<div class="footer-inner">
 			<div class="footer-left">
 				<div class="footer-suite" aria-label="City of Traitors suite">
-					<a href="/" class="suite-item current" aria-current="page">
+					<a href="/" class="suite-item current" aria-current={pathname === '/' ? 'page' : undefined}>
 						<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
 							<path d="M16 3L28 16L16 29L4 16L16 3Z" stroke="currentColor" stroke-width="2" />
 							<path d="M16 9L22 16L16 23L10 16L16 9Z" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4" />

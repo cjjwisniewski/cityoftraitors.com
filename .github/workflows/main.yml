@@ -1,38 +1,46 @@
 name: Blob storage website CI
 
 on:
-    push:
-        branches: [ main ]
-    pull_request:
-        branches: [ main ]
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 permissions:
   contents: read
+
+concurrency:
+  group: cityoftraitors-web-deploy
+  cancel-in-progress: false
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20
-        cache: 'npm'
-        cache-dependency-path: cityoftraitors.com/package-lock.json
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: cityoftraitors.com/package-lock.json
 
-    - name: Install dependencies
-      run: npm ci
-      working-directory: cityoftraitors.com
+      - name: Install dependencies
+        run: npm ci
+        working-directory: cityoftraitors.com
 
-    - name: Typecheck & Svelte Check
-      run: npm run check
-      working-directory: cityoftraitors.com
+      - name: Typecheck & Svelte Check
+        run: npm run check
+        working-directory: cityoftraitors.com
 
-    - name: Run automated tests
-      run: npm run test
-      working-directory: cityoftraitors.com
+      - name: Run automated tests
+        run: npm run test
+        working-directory: cityoftraitors.com
+
+      - name: Verify production build
+        run: npm run build
+        working-directory: cityoftraitors.com
 
   build:
     needs: test
@@ -42,41 +50,37 @@ jobs:
       id-token: write
       contents: read
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: cityoftraitors.com/package-lock.json
 
-    - name: Install dependencies
-      run: npm ci
-      working-directory: cityoftraitors.com
+      - name: Install dependencies
+        run: npm ci
+        working-directory: cityoftraitors.com
 
-    - name: Build
-      run: npm run build
-      working-directory: cityoftraitors.com
+      - name: Build
+        run: npm run build
+        working-directory: cityoftraitors.com
 
-    - name: Azure Login
-      uses: azure/login@v2
-      with:
-        client-id: ${{ secrets.AZURE_CLIENT_ID }}
-        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - name: Upload to blob storage
-      uses: azure/CLI@v2
-      with:
-        inlineScript: |
-            # Sync build/ to $web and prune stale hashed assets from prior deployments
-            az storage blob sync \
-              --container '$web' \
-              --account-name cityoftraitorscom \
-              --source ./cityoftraitors.com/build \
-              --auth-mode login \
-              --delete-destination true
+      - name: Upload to blob storage
+        uses: azure/CLI@v2
+        with:
+          inlineScript: |
+            set -euo pipefail
 
-            # Immutable content-hashed build assets: 1 year cache
+            # 1. Immutable content-hashed build assets first (never deleted before HTML updates)
             az storage blob upload-batch \
               --destination '$web' \
               --destination-path '_app/immutable' \
@@ -86,7 +90,59 @@ jobs:
               --overwrite \
               --content-cache-control "public, max-age=31536000, immutable"
 
-            # HTML pages: revalidate at browser, short edge TTL
+            # 2. Static media, fonts, RSS, sitemap, robots, security.txt (excluding _app/immutable)
+            for ext in webp jpg png svg ico woff2 xml txt; do
+              find ./cityoftraitors.com/build -type f -name "*.$ext" -not -path "./cityoftraitors.com/build/_app/*" | while IFS= read -r file; do
+                rel="${file#./cityoftraitors.com/build/}"
+                az storage blob upload \
+                  --container-name '$web' \
+                  --account-name cityoftraitorscom \
+                  --name "$rel" \
+                  --file "$file" \
+                  --auth-mode login \
+                  --overwrite \
+                  --content-cache-control "public, max-age=86400"
+              done
+            done
+
+            # 3. theme-init.js and /api/posts JSON endpoint
+            if [ -f ./cityoftraitors.com/build/theme-init.js ]; then
+              az storage blob upload \
+                --container-name '$web' \
+                --account-name cityoftraitorscom \
+                --name "theme-init.js" \
+                --file ./cityoftraitors.com/build/theme-init.js \
+                --auth-mode login \
+                --overwrite \
+                --content-type "application/javascript; charset=utf-8" \
+                --content-cache-control "public, max-age=3600"
+            fi
+
+            if [ -f ./cityoftraitors.com/build/api/posts ]; then
+              az storage blob upload \
+                --container-name '$web' \
+                --account-name cityoftraitorscom \
+                --name "api/posts" \
+                --file ./cityoftraitors.com/build/api/posts \
+                --auth-mode login \
+                --overwrite \
+                --content-type "application/json; charset=utf-8" \
+                --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate"
+            fi
+
+            if [ -f ./cityoftraitors.com/build/_app/version.json ]; then
+              az storage blob upload \
+                --container-name '$web' \
+                --account-name cityoftraitorscom \
+                --name "_app/version.json" \
+                --file ./cityoftraitors.com/build/_app/version.json \
+                --auth-mode login \
+                --overwrite \
+                --content-type "application/json; charset=utf-8" \
+                --content-cache-control "public, max-age=0, must-revalidate"
+            fi
+
+            # 4. HTML pages last: revalidate at browser, short edge TTL
             az storage blob upload-batch \
               --destination '$web' \
               --account-name cityoftraitorscom \
@@ -96,20 +152,6 @@ jobs:
               --overwrite \
               --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate"
 
-            # Static media, fonts, RSS, sitemap, robots, security.txt
-            for ext in webp jpg png svg ico woff2 xml txt; do
-              az storage blob upload-batch \
-                --destination '$web' \
-                --account-name cityoftraitorscom \
-                --source ./cityoftraitors.com/build \
-                --pattern "*.$ext" \
-                --auth-mode login \
-                --overwrite \
-                --content-cache-control "public, max-age=86400"
-            done
-
-
-    - name: logout
-      run: |
-            az logout
-      if: always()
+      - name: logout
+        run: az logout || true
+        if: always()

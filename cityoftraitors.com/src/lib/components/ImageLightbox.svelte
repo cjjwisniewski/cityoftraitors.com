@@ -15,8 +15,14 @@
 
 	/** @param {KeyboardEvent} event */
 	function handleKeydown(event) {
-		if (event.key === 'Escape' && image) {
+		if (!image) return;
+		if (event.key === 'Escape') {
 			onClose();
+			return;
+		}
+		if (event.key === 'Tab') {
+			event.preventDefault();
+			closeBtn?.focus();
 		}
 	}
 </script>

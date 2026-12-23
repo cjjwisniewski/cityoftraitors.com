@@ -14,14 +14,13 @@
 	}
 </script>
 
-<div class="theme-toggle" role="radiogroup" aria-label="Color theme selector">
+<div class="theme-toggle" role="group" aria-label="Color theme selector">
 	{#each themes as { value, label } (value)}
 		<button
 			type="button"
 			class="theme-option"
 			class:active={$theme === value}
-			role="radio"
-			aria-checked={$theme === value}
+			aria-pressed={$theme === value}
 			on:click={() => ($theme = value)}
 			aria-label="Set theme to {label}"
 			title="Set theme to {label}"
@@ -113,8 +112,8 @@
 		display: none;
 		align-items: center;
 		justify-content: center;
-		width: 32px;
-		height: 32px;
+		width: 44px;
+		height: 44px;
 		padding: 0;
 		background-color: var(--color-bg-secondary);
 		border: 1px solid var(--color-border);
