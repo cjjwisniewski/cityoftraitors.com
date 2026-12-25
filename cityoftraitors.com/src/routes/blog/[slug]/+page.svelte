@@ -7,8 +7,10 @@
 
 	export let data;
 
-	let scrollProgress = 0;
-	let progressTop = 61;
+	/** @type {HTMLDivElement | null} */
+	let progressTrackEl = null;
+	/** @type {HTMLDivElement | null} */
+	let progressBarEl = null;
 	let copiedLink = false;
 	/** @type {ReturnType<typeof setTimeout> | null} */
 	let copyTimer = null;
@@ -25,10 +27,15 @@
 		const doc = document.documentElement;
 		const scrollTop = window.scrollY || doc.scrollTop;
 		const maxScroll = doc.scrollHeight - doc.clientHeight;
-		scrollProgress = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+		const scrollProgress =
+			maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
 		const header = document.querySelector('.site-header');
-		if (header) {
-			progressTop = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+		const progressTop = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 61;
+		if (progressTrackEl) {
+			progressTrackEl.style.top = `${progressTop}px`;
+		}
+		if (progressBarEl) {
+			progressBarEl.style.width = `${scrollProgress}%`;
 		}
 	}
 
@@ -87,6 +94,8 @@
 		const enhanceImages = () => {
 			if (!contentEl) return;
 			for (const img of contentEl.querySelectorAll('img')) {
+				img.loading = 'lazy';
+				img.decoding = 'async';
 				img.tabIndex = 0;
 				img.setAttribute('role', 'button');
 				img.setAttribute('aria-label', img.alt ? `Expand image: ${img.alt}` : 'Expand image');
@@ -166,8 +175,8 @@
 	{@html structuredDataTag}
 </svelte:head>
 
-<div class="progress-track" style="top: {progressTop}px" aria-hidden="true">
-	<div class="progress-bar" style="width: {scrollProgress}%"></div>
+<div class="progress-track" bind:this={progressTrackEl} aria-hidden="true">
+	<div class="progress-bar" bind:this={progressBarEl}></div>
 </div>
 
 <article class="blog-post">
@@ -238,6 +247,7 @@
 	}
 
 	.progress-bar {
+		width: 0%;
 		height: 100%;
 		background: var(--color-accent);
 		transition: width 0.08s linear;

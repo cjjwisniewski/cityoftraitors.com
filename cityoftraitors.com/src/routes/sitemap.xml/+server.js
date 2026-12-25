@@ -1,3 +1,5 @@
+import { getAllPosts } from '$lib/utils/posts.js';
+
 export const prerender = true;
 
 const SITE_URL = 'https://cityoftraitors.com';
@@ -16,23 +18,10 @@ function escapeXml(value) {
 }
 
 export const GET = async () => {
-	const allPostFiles = import.meta.glob('/src/lib/posts/*.md');
-	const posts = await Promise.all(
-		Object.entries(allPostFiles).map(async ([path, resolver]) => {
-			const { metadata } = /** @type {{ metadata: Record<string, any> }} */ (await resolver());
-			const filename = path.split('/').pop() ?? '';
-			const slug = filename.slice(0, -3);
-			return {
-				slug,
-				date: String(metadata.date ?? '')
-			};
-		})
-	);
-
-	posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+	const posts = await getAllPosts();
 
 	const buildDate = new Date().toISOString().split('T')[0];
-	const latestPostDate = posts[0]?.date || buildDate;
+	const latestPostDate = posts[0]?.meta.date || buildDate;
 
 	const staticRoutes = [
 		{ loc: `${SITE_URL}/`, lastmod: latestPostDate, priority: '1.0' },
@@ -42,8 +31,8 @@ export const GET = async () => {
 	];
 
 	const postRoutes = posts.map((post) => ({
-		loc: `${SITE_URL}/blog/${post.slug}/`,
-		lastmod: post.date || buildDate,
+		loc: `${SITE_URL}${post.path}`,
+		lastmod: post.meta.date || buildDate,
 		priority: '0.8'
 	}));
 
@@ -66,7 +55,7 @@ ${urlsXml}
 	return new Response(xml, {
 		headers: {
 			'Content-Type': 'application/xml; charset=utf-8',
-			'Cache-Control': 'max-age=0, s-maxage=3600'
+			'Cache-Control': 'public, max-age=0, s-maxage=300, must-revalidate'
 		}
 	});
 };

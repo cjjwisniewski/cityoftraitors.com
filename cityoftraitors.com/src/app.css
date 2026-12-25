@@ -146,6 +146,10 @@ body::before {
 	);
 }
 
+.sveltekit-root {
+	display: contents;
+}
+
 .app-container {
 	position: relative;
 	z-index: 1;

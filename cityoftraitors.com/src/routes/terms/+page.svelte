@@ -23,6 +23,13 @@
 	/>
 	<meta property="og:url" content="https://cityoftraitors.com/terms/" />
 	<meta property="og:image" content="https://cityoftraitors.com/assets/og-card.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Terms of Service - City of Traitors" />
+	<meta
+		name="twitter:description"
+		content="Terms of Service for City of Traitors, Seeker, Lattice, and the Seeker Discord bot."
+	/>
+	<meta name="twitter:image" content="https://cityoftraitors.com/assets/og-card.jpg" />
 </svelte:head>
 
 <article class="legal-page">

@@ -1,3 +1,5 @@
+import { getAllPosts } from '$lib/utils/posts.js';
+
 export const prerender = true;
 
 const SITE_URL = 'https://cityoftraitors.com';
@@ -16,41 +18,27 @@ function escapeXml(value) {
 }
 
 export const GET = async () => {
-	const allPostFiles = import.meta.glob('/src/lib/posts/*.md');
-	const posts = await Promise.all(
-		Object.entries(allPostFiles).map(async ([path, resolver]) => {
-			const { metadata } = /** @type {{ metadata: Record<string, any> }} */ (await resolver());
-			const filename = path.split('/').pop() ?? '';
-			const slug = filename.slice(0, -3);
-			return {
-				slug,
-				title: String(metadata.title ?? slug),
-				date: String(metadata.date ?? ''),
-				description: String(metadata.description ?? ''),
-				tags: Array.isArray(metadata.tags) ? metadata.tags.map(String) : []
-			};
-		})
-	);
+	const posts = await getAllPosts();
 
-	posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-	const lastBuildDate = posts[0]?.date
-		? new Date(`${posts[0].date}T12:00:00Z`).toUTCString()
+	const lastBuildDate = posts[0]?.meta.date
+		? new Date(`${posts[0].meta.date}T12:00:00Z`).toUTCString()
 		: new Date().toUTCString();
 
 	const itemsXml = posts
 		.map((post) => {
-			const url = `${SITE_URL}/blog/${post.slug}/`;
-			const pubDate = post.date ? new Date(`${post.date}T12:00:00Z`).toUTCString() : lastBuildDate;
-			const categories = post.tags
+			const url = `${SITE_URL}${post.path}`;
+			const pubDate = post.meta.date
+				? new Date(`${post.meta.date}T12:00:00Z`).toUTCString()
+				: lastBuildDate;
+			const categories = post.meta.tags
 				.map((tag) => `\n\t\t\t<category>${escapeXml(tag)}</category>`)
 				.join('');
 			return `\t\t<item>
-			<title>${escapeXml(post.title)}</title>
+			<title>${escapeXml(post.meta.title)}</title>
 			<link>${escapeXml(url)}</link>
 			<guid isPermaLink="true">${escapeXml(url)}</guid>
 			<pubDate>${pubDate}</pubDate>
-			<description>${escapeXml(post.description)}</description>${categories}
+			<description>${escapeXml(post.meta.description ?? '')}</description>${categories}
 		</item>`;
 		})
 		.join('\n');
@@ -71,8 +59,8 @@ ${itemsXml}
 
 	return new Response(xml, {
 		headers: {
-			'Content-Type': 'application/xml; charset=utf-8',
-			'Cache-Control': 'max-age=0, s-maxage=3600'
+			'Content-Type': 'application/rss+xml; charset=utf-8',
+			'Cache-Control': 'public, max-age=0, s-maxage=300, must-revalidate'
 		}
 	});
 };

@@ -102,6 +102,7 @@
 				type="button"
 				class="filter-tab"
 				class:active={selectedTag === null}
+				aria-pressed={selectedTag === null}
 				on:click={() => (selectedTag = null)}
 			>
 				All
@@ -111,6 +112,7 @@
 					type="button"
 					class="filter-tab"
 					class:active={selectedTag === tag}
+					aria-pressed={selectedTag === tag}
 					on:click={() => (selectedTag = selectedTag === tag ? null : tag)}
 				>
 					{tag}

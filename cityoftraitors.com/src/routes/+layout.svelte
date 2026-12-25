@@ -12,8 +12,8 @@
 	import '@fontsource/ibm-plex-sans/latin-700.css';
 	import '@fontsource/ibm-plex-mono/latin-400.css';
 	import '@fontsource/ibm-plex-mono/latin-600.css';
-	import '@fontsource-variable/newsreader/latin-opsz.css';
-	import '@fontsource-variable/newsreader/latin-opsz-italic.css';
+	import '@fontsource-variable/newsreader/opsz.css';
+	import '@fontsource-variable/newsreader/opsz-italic.css';
 	import '../app.css';
 
 	let showDiscordModal = false;

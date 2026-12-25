@@ -11,16 +11,22 @@
 ### Document Low-Friction Guest Chronicle Submissions
 - **Goal:** Add a concise submission note on `/about` (and/or a GitHub PR template / repo doc) explaining how community members can submit tournament reports via Discord (Markdown/Google Doc) or GitHub PR for editorial review and Git-based publishing under `src/lib/posts/`.
 
-### Enable Live Lattice Links Once Milestone 5 Is Deployed
-- **Goal:** Once `lattice.cityoftraitors.com` is provisioned and live, update `CommunityTools.svelte`, `src/routes/+layout.svelte`, and `src/routes/about/+page.svelte` to remove Lattice's `"In Development"` tag, link the `Lattice` title and add `lattice.cityoftraitors.com` / `Demo` links in `CommunityTools.svelte`, and point the footer `Lattice` link directly to `LATTICE_URL` instead of `/#tools`.
+### Enable Live Lattice Links Once Milestone 5 Is Deployed *(Completed)*
+- **Status:** Live in `CommunityTools.svelte`, `src/routes/+layout.svelte`, and `src/routes/about/+page.svelte` (links directly to `LATTICE_URL` and `LATTICE_DEMO_URL`).
 
 ### Publish Additional Chronicles / Tournament Reports
 - **Goal:** Add 2–3+ more Premodern / Legacy tournament reports or deck writeups under `cityoftraitors.com/src/lib/posts/` to build out the Chronicles feed and make the archive feel active (the tag filter bar on `/` automatically activates once more than one post is published).
 - **Formatting Reminder:** Include `title`, `date` (`YYYY-MM-DD`), `description`, `author`, and `tags` in frontmatter, and host any post photography locally under `cityoftraitors.com/static/assets/posts/<slug>/`.
 
+### Audit & Remediate npm Security Vulnerabilities
+- **Goal:** Enable GitHub Dependabot security alerts on `cjjwisniewski/cityoftraitors.com`, run `npm audit` inside a Node 22 container, and resolve reported advisories (CI reported 11 vulnerabilities during `npm ci` on Dec 22, 2026).
+
+### Resize Post Images for the Editorial Column
+- **Goal:** Downscale `prison-breach.webp` (1270×1297, 331 KB) and `r4.webp` (1400×1867, 306 KB) under `static/assets/posts/20260223/` to ~1000px wide for faster mobile loads inside the `72ch` column.
+
 ### Discord Apps, Branding & Community Posts
 - **Icons (1024×1024 Circular-Crop-Safe Vector PNGs):**
-  - **City of Traitors (`1577149423186739350`):** Final vector PNG ready at `cityoftraitors.com/static/assets/discord-icon.png` for manual upload in the Discord Developer Portal.
+  - **City of Traitors (`1577149423186739350`):** *(Uploaded manually; removed from `static/assets/` in `bd1dc8b` and pruned from `$web` by deploy orphan cleanup.)*
   - **Seeker (`1352378366946447441`):** *(Applied via Discord Bot API on 2026-12-01; archive copy saved at `seeker.cityoftraitors.com/static/discord-icon.png`.)*
 - **Ready-to-Paste Discord App Descriptions (≤ 400 chars):**
   - **City of Traitors (`1577149423186739350`):**

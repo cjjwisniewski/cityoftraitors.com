@@ -1,8 +1,6 @@
-export const load = async ({ fetch }) => {
-	const response = await fetch('/api/posts');
-	if (!response.ok) {
-		throw new Error(`Failed to load posts (${response.status})`);
-	}
-	const posts = await response.json();
+import { getAllPosts } from '$lib/utils/posts.js';
+
+export const load = async () => {
+	const posts = await getAllPosts();
 	return { posts };
 };

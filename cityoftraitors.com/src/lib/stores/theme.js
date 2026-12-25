@@ -77,9 +77,16 @@ function applyTheme(value, persist = true) {
 				: 'light'
 			: value;
 	document.documentElement.setAttribute('data-theme', resolved);
-	const themeColorMeta = document.querySelector('meta[name="theme-color"]:not([media])');
-	if (themeColorMeta) {
-		themeColorMeta.setAttribute('content', resolved === 'dark' ? '#0b0e14' : '#f4f3ef');
+	const themeColorHex = resolved === 'dark' ? '#0b0f17' : '#f3f5f8';
+	const mediaMetas = document.querySelectorAll('meta[name="theme-color"][media]');
+	if (value === 'system') {
+		mediaMetas.forEach((meta) => {
+			const media = meta.getAttribute('media') || '';
+			if (media.includes('dark')) meta.setAttribute('content', '#0b0f17');
+			else if (media.includes('light')) meta.setAttribute('content', '#f3f5f8');
+		});
+	} else {
+		mediaMetas.forEach((meta) => meta.setAttribute('content', themeColorHex));
 	}
 }
 

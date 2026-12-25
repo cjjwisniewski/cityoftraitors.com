@@ -58,3 +58,29 @@ test('svelte.config.js configures adapter-static with build output', () => {
 	assert.match(configSource, /adapter-static/);
 	assert.match(configSource, /strict:\s*true/);
 });
+
+test('markdown chronicle image references exist under static/', () => {
+	const postsDir = path.join(appRoot, 'src/lib/posts');
+	const staticDir = path.join(appRoot, 'static');
+	const files = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md'));
+
+	for (const file of files) {
+		const raw = fs.readFileSync(path.join(postsDir, file), 'utf8');
+		const imageMatches = raw.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)\)/g);
+		for (const match of imageMatches) {
+			const relPath = match[1].replace(/^\//, '');
+			const fullPath = path.join(staticDir, relPath);
+			assert.ok(fs.existsSync(fullPath), `Missing image asset ${match[1]} referenced in ${file}`);
+		}
+	}
+});
+
+test('app.html avoids inline style attributes and links llms.txt', () => {
+	const html = fs.readFileSync(path.join(appRoot, 'src/app.html'), 'utf8');
+	assert.doesNotMatch(html, /\sstyle=/i);
+	assert.match(html, /rel="alternate"[^>]*href="\/llms\.txt"/);
+});
+
+test('static/llms.txt is absent because /llms.txt is prerendered dynamically', () => {
+	assert.equal(fs.existsSync(path.join(appRoot, 'static/llms.txt')), false);
+});

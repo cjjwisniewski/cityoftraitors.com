@@ -23,6 +23,13 @@
 	/>
 	<meta property="og:url" content="https://cityoftraitors.com/privacy/" />
 	<meta property="og:image" content="https://cityoftraitors.com/assets/og-card.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Privacy Policy - City of Traitors" />
+	<meta
+		name="twitter:description"
+		content="Privacy Policy for City of Traitors, Seeker, Lattice, and the Seeker Discord bot."
+	/>
+	<meta name="twitter:image" content="https://cityoftraitors.com/assets/og-card.jpg" />
 </svelte:head>
 
 <article class="legal-page">

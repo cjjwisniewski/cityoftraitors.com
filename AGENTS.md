@@ -19,6 +19,6 @@ This repository contains the SvelteKit static blog for **`https://cityoftraitors
 - **Local Runtime Environment**: `node` and `npm` are not installed locally on the host. Whenever `node` or `npm` commands are required, execute them inside a container (e.g., `docker run --rm -v "$PWD:/work" -w /work node:22-slim ...`).
 
 ## 3. Privacy & GDPR Compliance
-- **Self-Host Fonts & Assets**: Do not load fonts, icons, stylesheets, or scripts from third-party CDNs (e.g., `fonts.googleapis.com`, `fonts.gstatic.com`, `cdnjs.cloudflare.com`, `unpkg.com`, `jsdelivr.net`). Keep `Inter`, `JetBrains Mono`, and `Newsreader` self-hosted via `@fontsource-variable/*` and host post images locally under `static/assets/posts/`.
-- **No Third-Party Trackers**: Do not add Google Analytics, third-party tracking scripts, external embeds, or non-essential cookies.
-- **Keep CSP Tight**: Keep `style-src`, `font-src`, and `img-src` restricted to `'self'` (plus `'unsafe-inline'` / `data:` where required) in `seeker_infra/dns/main.tf` so external asset leaks fail closed.
+- **Self-Host Fonts & Assets**: Do not load fonts, icons, stylesheets, or scripts from third-party CDNs (e.g., `fonts.googleapis.com`, `fonts.gstatic.com`, `cdnjs.cloudflare.com`, `unpkg.com`, `jsdelivr.net`). Keep `IBM Plex Sans`, `IBM Plex Mono`, and `Newsreader` self-hosted via `@fontsource*` (plus `Goudy Medieval` under `static/assets/`) and host post images locally under `static/assets/posts/`.
+- **No Third-Party Trackers**: Do not add Google Analytics, third-party tracking scripts, external embeds, or non-essential cookies (the functional `cot_theme` cookie syncs theme preference across `*.cityoftraitors.com`).
+- **Keep CSP Tight**: Keep `style-src`, `font-src`, and `img-src` restricted to `'self'` (plus `data:` where required for `img-src`) in `seeker_infra/dns/main.tf` (or consolidated `cityoftraitors_infra`) and avoid SSR inline `style="..."` attributes so external asset leaks fail closed.

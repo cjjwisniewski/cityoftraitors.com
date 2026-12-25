@@ -10,17 +10,19 @@ permissions:
   contents: read
 
 concurrency:
-  group: cityoftraitors-web-deploy
-  cancel-in-progress: false
+  group: cityoftraitors-web-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: 'npm'
@@ -50,10 +52,12 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: 'npm'
@@ -68,32 +72,86 @@ jobs:
         working-directory: cityoftraitors.com
 
       - name: Azure Login
-        uses: azure/login@v2
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Upload to blob storage
-        uses: azure/CLI@v2
-        with:
-          inlineScript: |
-            set -euo pipefail
+        run: |
+          set -euo pipefail
 
-            # 1. Immutable content-hashed build assets first (never deleted before HTML updates)
-            az storage blob upload-batch \
-              --destination '$web' \
-              --destination-path '_app/immutable' \
+          # Helper: infer explicit Content-Type so Azure Storage never falls back to octet-stream under nosniff
+          content_type_for() {
+            case "$1" in
+              *.html) echo "text/html; charset=utf-8" ;;
+              *.js|*.mjs) echo "application/javascript; charset=utf-8" ;;
+              *.css) echo "text/css; charset=utf-8" ;;
+              *.json) echo "application/json; charset=utf-8" ;;
+              */rss.xml) echo "application/rss+xml; charset=utf-8" ;;
+              *.xml) echo "application/xml; charset=utf-8" ;;
+              *.txt) echo "text/plain; charset=utf-8" ;;
+              *.webp) echo "image/webp" ;;
+              *.avif) echo "image/avif" ;;
+              *.png) echo "image/png" ;;
+              *.jpg|*.jpeg) echo "image/jpeg" ;;
+              *.ico) echo "image/x-icon" ;;
+              *.svg) echo "image/svg+xml" ;;
+              *.woff2) echo "font/woff2" ;;
+              *.woff) echo "font/woff" ;;
+              *) echo "application/octet-stream" ;;
+            esac
+          }
+
+          upload_file() {
+            local file="$1"
+            local rel="$2"
+            local cache="$3"
+            local ctype
+            ctype=$(content_type_for "$file")
+            az storage blob upload \
+              --container-name '$web' \
               --account-name cityoftraitorscom \
-              --source ./cityoftraitors.com/build/_app/immutable \
+              --name "$rel" \
+              --file "$file" \
               --auth-mode login \
               --overwrite \
-              --content-cache-control "public, max-age=31536000, immutable"
+              --content-type "$ctype" \
+              --content-cache-control "$cache" \
+              --only-show-errors
+          }
 
-            # 2. Static media, fonts, RSS, sitemap, robots, security.txt (excluding _app/immutable)
-            for ext in webp jpg png svg ico woff2 xml txt; do
-              find ./cityoftraitors.com/build -type f -name "*.$ext" -not -path "./cityoftraitors.com/build/_app/*" | while IFS= read -r file; do
-                rel="${file#./cityoftraitors.com/build/}"
+          # 1. Immutable content-hashed build assets first (never deleted before HTML updates)
+          az storage blob upload-batch \
+            --destination '$web' \
+            --destination-path '_app/immutable' \
+            --account-name cityoftraitorscom \
+            --source ./cityoftraitors.com/build/_app/immutable \
+            --auth-mode login \
+            --overwrite \
+            --content-cache-control "public, max-age=31536000, immutable" \
+            --only-show-errors
+
+          # Re-upload asset types that az CLI falls back to application/octet-stream for
+          find ./cityoftraitors.com/build/_app/immutable -type f \( -name "*.webp" -o -name "*.avif" -o -name "*.woff2" -o -name "*.woff" \) | while IFS= read -r file; do
+            rel="${file#./cityoftraitors.com/build/}"
+            upload_file "$file" "$rel" "public, max-age=31536000, immutable"
+          done
+
+          # 2. Static media, fonts, icons, robots, security.txt (excluding _app/immutable)
+          for ext in webp avif jpg jpeg png svg ico woff2 woff txt; do
+            find ./cityoftraitors.com/build -type f -name "*.$ext" -not -path "./cityoftraitors.com/build/_app/*" -not -name "llms.txt" | while IFS= read -r file; do
+              rel="${file#./cityoftraitors.com/build/}"
+              upload_file "$file" "$rel" "public, max-age=86400"
+            done
+          done
+
+          # 3. Generated feeds, manifests, and API endpoint: short edge TTL matching HTML
+          for rel in rss.xml sitemap.xml llms.txt api/posts; do
+            file="./cityoftraitors.com/build/$rel"
+            if [ -f "$file" ]; then
+              if [ "$rel" = "api/posts" ]; then
                 az storage blob upload \
                   --container-name '$web' \
                   --account-name cityoftraitorscom \
@@ -101,56 +159,51 @@ jobs:
                   --file "$file" \
                   --auth-mode login \
                   --overwrite \
-                  --content-cache-control "public, max-age=86400"
-              done
-            done
+                  --content-type "application/json; charset=utf-8" \
+                  --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate" \
+                  --only-show-errors
+              else
+                upload_file "$file" "$rel" "public, max-age=0, s-maxage=300, must-revalidate"
+              fi
+            fi
+          done
 
-            # 3. theme-init.js and /api/posts JSON endpoint
-            if [ -f ./cityoftraitors.com/build/theme-init.js ]; then
-              az storage blob upload \
+          # 4. theme-init.js and _app/version.json
+          if [ -f ./cityoftraitors.com/build/theme-init.js ]; then
+            upload_file ./cityoftraitors.com/build/theme-init.js "theme-init.js" "public, max-age=3600"
+          fi
+
+          if [ -f ./cityoftraitors.com/build/_app/version.json ]; then
+            upload_file ./cityoftraitors.com/build/_app/version.json "_app/version.json" "public, max-age=0, must-revalidate"
+          fi
+
+          # 5. HTML pages last: revalidate at browser, short edge TTL
+          find ./cityoftraitors.com/build -type f -name "*.html" | while IFS= read -r file; do
+            rel="${file#./cityoftraitors.com/build/}"
+            upload_file "$file" "$rel" "public, max-age=0, s-maxage=300, must-revalidate"
+          done
+
+          # 6. Prune orphaned non-immutable blobs (e.g., deleted static/ files) while preserving old _app/immutable bundles for open tabs
+          az storage blob list \
+            --container-name '$web' \
+            --account-name cityoftraitorscom \
+            --auth-mode login \
+            --query "[].name" \
+            -o tsv \
+            --only-show-errors | while IFS= read -r blob_name; do
+            case "$blob_name" in
+              _app/immutable/*) continue ;;
+            esac
+            if [ ! -f "./cityoftraitors.com/build/$blob_name" ]; then
+              echo "Pruning orphaned blob: $blob_name"
+              az storage blob delete \
                 --container-name '$web' \
                 --account-name cityoftraitorscom \
-                --name "theme-init.js" \
-                --file ./cityoftraitors.com/build/theme-init.js \
+                --name "$blob_name" \
                 --auth-mode login \
-                --overwrite \
-                --content-type "application/javascript; charset=utf-8" \
-                --content-cache-control "public, max-age=3600"
+                --only-show-errors
             fi
-
-            if [ -f ./cityoftraitors.com/build/api/posts ]; then
-              az storage blob upload \
-                --container-name '$web' \
-                --account-name cityoftraitorscom \
-                --name "api/posts" \
-                --file ./cityoftraitors.com/build/api/posts \
-                --auth-mode login \
-                --overwrite \
-                --content-type "application/json; charset=utf-8" \
-                --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate"
-            fi
-
-            if [ -f ./cityoftraitors.com/build/_app/version.json ]; then
-              az storage blob upload \
-                --container-name '$web' \
-                --account-name cityoftraitorscom \
-                --name "_app/version.json" \
-                --file ./cityoftraitors.com/build/_app/version.json \
-                --auth-mode login \
-                --overwrite \
-                --content-type "application/json; charset=utf-8" \
-                --content-cache-control "public, max-age=0, must-revalidate"
-            fi
-
-            # 4. HTML pages last: revalidate at browser, short edge TTL
-            az storage blob upload-batch \
-              --destination '$web' \
-              --account-name cityoftraitorscom \
-              --source ./cityoftraitors.com/build \
-              --pattern "*.html" \
-              --auth-mode login \
-              --overwrite \
-              --content-cache-control "public, max-age=0, s-maxage=300, must-revalidate"
+          done
 
       - name: logout
         run: az logout || true
